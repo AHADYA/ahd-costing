@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AHD Costing — PT Ahadya Group Indonesia</title>
+  <meta name="description" content="Portal internal kalkulator HPP, estimasi BBM, BEP, pricelist & harga jual perjalanan PT Ahadya Group Indonesia.">
+
+  <!-- App Icon & Favicon -->
+  <link rel="icon" type="image/jpeg" sizes="64x64" href="https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w64">
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w192">
+  <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w192">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w180">
+  <meta name="theme-color" content="#00274D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AHD Costing">
+  <link rel="manifest" href='data:application/manifest+json,{"name":"AHD Costing","short_name":"AHD Costing","start_url":".","display":"standalone","background_color":"#F1F5F9","theme_color":"#00274D","icons":[{"src":"https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w192","sizes":"192x192","type":"image/jpeg"},{"src":"https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w512","sizes":"512x512","type":"image/jpeg"}]}'>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#090D16',
+            'light-primary': '#00274D',
+            'light-primary-container': '#003D73',
+            'sky-accent': '#3CA8FF',
+            success: '#15803D',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            warning: '#B45309',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            danger: '#DC2626',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'app-bg': '#F1F5F9',
+            'surface': '#FFFFFF',
+            'surface-soft': '#F8FAFC',
+            'line': '#E2E8F0',
+            'ink': '#0F172A',
+            'ink-muted': '#64748B',
+          },
+          fontFamily: {
+            sans: ['"Poppins"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Poppins"', 'system-ui', 'sans-serif'],
+            body: ['"Poppins"', 'system-ui', 'sans-serif'],
+            mono: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined' !important;
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes toastBar {
+      from { width: 100%; }
+      to   { width: 0%; }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter { animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .toast-progress { animation: toastBar 3s linear forwards; }
+    .modal-enter { animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Compact custom selects & number inputs on mobile */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .mnav-btn, .dnav-btn, .service-tab {
+      outline: none !important;
+    }
+    .mnav-btn:focus-visible, .dnav-btn:focus-visible {
+      box-shadow: 0 0 0 2px rgba(0, 39, 77, 0.25);
+    }
+    .safe-bottom {
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+    }
+    .mob-calc-bar-offset {
+      bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+    .app-pad-bottom {
+      padding-bottom: calc(138px + env(safe-area-inset-bottom));
+    }
+    .app-pad-bottom-std {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 1024px) {
+      .app-pad-bottom,
+      .app-pad-bottom-std {
+        padding-bottom: 1.5rem;
+      }
+    }
+    .login-bg {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(60, 168, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(0, 39, 77, 0.14), transparent 42%),
+        linear-gradient(155deg, #EEF4FA 0%, #F8FAFC 48%, #E1ECF7 100%);
+    }
+    .mnav-btn.is-active {
+      position: relative;
+    }
+    .mnav-btn.is-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #00274D;
+    }
+  </style>
+</head>
+<body class="bg-app-bg text-ink antialiased selection:bg-sky-accent/20">
+
+  <!-- ==================== MODERN FLOATING TOAST STACK ==================== -->
+  <div id="toast-root" aria-live="polite" class="fixed top-3 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-20px)] max-w-sm pointer-events-none flex flex-col gap-1.5"></div>
+
+  <!-- ==================== VIEW 1: LOGIN ==================== -->
+  <section id="view-login" class="login-bg min-h-screen flex flex-col items-center justify-center p-3.5 sm:p-6">
+    <div class="w-full max-w-[380px]">
+      <article class="bg-surface/95 backdrop-blur-sm rounded-3xl border border-white/80 shadow-[0_20px_50px_-15px_rgba(0,39,77,0.18)] p-5 sm:p-7 flex flex-col gap-4 sm:gap-5">
+        <header class="flex flex-col items-center text-center gap-2.5">
+          <div class="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-2xl bg-white border border-line/80 flex items-center justify-center shadow-[0_8px_24px_-10px_rgba(0,39,77,0.22)] p-1">
+            <img
+              src="https://lh3.googleusercontent.com/d/1MwBh-3WYQxMDAtlQHEXGS3wVBVNDB32s"
+              onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w256';"
+              alt="Logo AHD Costing"
+              class="w-full h-full object-contain"
+            >
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold italic tracking-tight text-light-primary leading-tight">AHD Costing</h1>
+            <p class="text-[11px] sm:text-xs font-medium text-ink-muted mt-0.5">Kalkulator HPP &amp; harga jual perjalanan</p>
+          </div>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-3" novalidate>
+          <label class="flex flex-col gap-1">
+            <span class="text-[11px] font-semibold tracking-wide text-ink uppercase">Username</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-ink-muted text-[18px] pointer-events-none">person</span>
+              <input id="username-input" type="text" placeholder="Contoh: admin" autocomplete="username" autocapitalize="none" required class="w-full rounded-xl border border-line bg-surface-soft pl-9 pr-3 py-2.5 text-[13px] font-medium text-ink placeholder:text-ink-muted/70 focus:bg-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/15 transition">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold tracking-wide text-ink uppercase">Password</span>
+              <button type="button" id="forgot-link" class="text-[11px] font-semibold text-light-primary hover:underline cursor-pointer">Lupa sandi?</button>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-ink-muted text-[18px] pointer-events-none">lock</span>
+              <input id="password-input" type="password" placeholder="Masukkan password" autocomplete="current-password" required class="w-full rounded-xl border border-line bg-surface-soft pl-9 pr-10 py-2.5 text-[13px] font-medium text-ink placeholder:text-ink-muted/70 focus:bg-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/15 transition">
+              <button type="button" id="toggle-password" aria-label="Tampilkan atau sembunyikan password" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-muted hover:text-light-primary hover:bg-line/50 cursor-pointer transition">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer pt-0.5 select-none">
+            <input id="remember-session" type="checkbox" checked class="w-3.5 h-3.5 rounded border-line text-light-primary focus:ring-light-primary/30">
+            <span class="text-[11px] font-medium text-ink-muted">Ingat username di perangkat ini</span>
+          </label>
+
+          <button id="login-submit-btn" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 bg-light-primary text-white px-4 py-2.5 sm:py-3 rounded-xl font-semibold text-[13px] shadow-lg shadow-light-primary/25 hover:bg-light-primary-container active:scale-[0.98] transition cursor-pointer disabled:opacity-60">
+            <span id="login-btn-label">Masuk ke AHD Costing</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <footer class="border-t border-line pt-3 text-center">
+          <p class="text-[10px] sm:text-[11px] font-medium text-ink-muted">PT Ahadya Group Indonesia · Standar Kalkulasi IDR</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="app-shell" hidden class="min-h-screen flex flex-col app-pad-bottom">
+    <!-- Top Header (Compact on Mobile) -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-line/90 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]">
+      <div class="max-w-[1360px] mx-auto px-2.5 sm:px-6 h-[52px] sm:h-[60px] flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2 min-w-0 shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-line/90 flex items-center justify-center p-0.5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] shrink-0">
+            <img
+              src="https://lh3.googleusercontent.com/d/1MwBh-3WYQxMDAtlQHEXGS3wVBVNDB32s"
+              onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vrCeZ6UQkZCGjr1hkSg_JJ_W5ntlMAhk=w192';"
+              alt="Logo AHD Costing"
+              class="w-full h-full object-contain"
+            >
+          </div>
+          <div class="flex flex-col leading-none min-w-0">
+            <span class="text-[14px] sm:text-base font-extrabold italic text-light-primary tracking-tight truncate">AHD Costing</span>
+            <span id="staff-name-mobile" class="lg:hidden text-[10px] font-medium text-ink-muted mt-0.5 max-w-[115px] truncate">Ahmad Aditya</span>
+            <span class="text-[10px] font-medium text-ink-muted hidden lg:block mt-0.5">PT Ahadya Group Indonesia</span>
+          </div>
+        </div>
+
+        <!-- Desktop Main Nav -->
+        <nav aria-label="Menu Utama" class="hidden lg:flex items-center gap-1 bg-surface-soft p-1 rounded-2xl border border-line">
+          <button type="button" data-view="calculator" class="dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-light-primary text-white shadow-sm cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]">calculate</span>
+            <span>Kalkulator</span>
+          </button>
+          <button type="button" data-view="armada" class="dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-light-primary cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]">directions_car</span>
+            <span>Daftar Armada</span>
+          </button>
+          <button type="button" data-view="paket" class="dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-light-primary cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]">inventory_2</span>
+            <span>Daftar Paket</span>
+          </button>
+          <button type="button" data-view="pricelist" class="dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-light-primary cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]">sell</span>
+            <span>Pricelist</span>
+          </button>
+          <button type="button" data-view="history" class="dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-light-primary cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]">history</span>
+            <span>Riwayat Trip</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Sheets Status + Staff + Logout -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Status Koneksi Google Sheets (Ultra-compact pill on mobile) -->
+          <div id="sheets-status-card" class="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full sm:rounded-2xl border border-white/15 bg-[#090D16] pl-2.5 pr-1 sm:px-3 py-1 sm:py-1.5 text-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+            <div class="flex flex-col leading-none">
+              <div class="flex items-center gap-1.5">
+                <span id="sheets-status-dot" class="h-2 w-2 rounded-full bg-rose-500 shrink-0"></span>
+                <span id="sheets-status-text" class="hidden sm:inline text-[11px] font-semibold text-white whitespace-nowrap">Mode Lokal / Terputus</span>
+                <span id="sheets-status-text-short" class="sm:hidden text-[10px] font-semibold text-white whitespace-nowrap">Lokal</span>
+              </div>
+              <span id="sheets-status-app" class="hidden sm:block mt-0.5 text-[9px] font-medium uppercase tracking-wider text-slate-400">AHD COSTING</span>
+            </div>
+
+            <button
+              id="sheets-reload-btn"
+              type="button"
+              title="Muat ulang data dari Google Sheets"
+              aria-label="Muat ulang data dari Google Sheets"
+              class="inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full sm:rounded-xl text-slate-200 hover:bg-white/10 hover:text-white active:scale-90 transition cursor-pointer shrink-0"
+            >
+              <span id="sheets-reload-icon" class="material-symbols-outlined text-[15px] sm:text-[17px]">sync</span>
+            </button>
+          </div>
+
+          <div class="hidden xl:flex flex-col items-end px-1 leading-tight">
+            <span id="staff-name" class="text-xs font-semibold text-ink">Ahmad Aditya</span>
+            <span id="staff-role" class="text-[10px] font-medium text-ink-muted">Owner &amp; Operasional</span>
+          </div>
+
+          <button id="logout-btn" type="button" title="Keluar" aria-label="Keluar" class="inline-flex items-center justify-center gap-1 w-8 h-8 sm:w-auto sm:h-auto sm:px-3 sm:py-2 rounded-xl border border-line bg-surface text-xs font-semibold text-ink-muted hover:text-danger hover:border-danger/30 active:scale-95 cursor-pointer transition">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">logout</span>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 2: KALKULATOR ==================== -->
+    <main id="view-calculator" class="flex-1 w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 py-2.5 sm:py-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 items-start">
+
+        <!-- Left Column: Sub-tabs (Compact 4-chip bar on Mobile) -->
+        <aside class="lg:col-span-3 flex flex-col gap-2.5">
+          <article class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2 sm:p-3.5 flex flex-col gap-2.5">
+            <header class="hidden lg:block border-b border-line pb-2">
+              <h2 class="text-sm font-bold text-light-primary">Jenis Layanan</h2>
+              <p class="text-[11px] font-medium text-ink-muted">Pilih mode perhitungan</p>
+            </header>
+            <div class="grid grid-cols-4 lg:grid-cols-1 gap-1.5 lg:gap-2">
+              <button type="button" data-service="open-trip" class="service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-light-primary bg-light-primary text-white text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition leading-tight text-center lg:text-left">
+                <span class="material-symbols-outlined text-[17px] lg:text-[18px]">groups</span>
+                <span class="lg:hidden">Open Trip</span>
+                <span class="hidden lg:inline">Open Trip</span>
+              </button>
+              <button type="button" data-service="private-trip" class="service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-line bg-surface-soft text-ink-muted text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition hover:text-light-primary leading-tight text-center lg:text-left">
+                <span class="material-symbols-outlined text-[17px] lg:text-[18px]">luggage</span>
+                <span class="lg:hidden">Private</span>
+                <span class="hidden lg:inline">Private Trip</span>
+              </button>
+              <button type="button" data-service="transport" class="service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-line bg-surface-soft text-ink-muted text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition hover:text-light-primary leading-tight text-center lg:text-left">
+                <span class="material-symbols-outlined text-[17px] lg:text-[18px]">directions_bus</span>
+                <span class="lg:hidden">Transport</span>
+                <span class="hidden lg:inline">Transportasi</span>
+              </button>
+              <button type="button" data-service="transport-hotel" class="service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-line bg-surface-soft text-ink-muted text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition hover:text-light-primary leading-tight text-center lg:text-left">
+                <span class="material-symbols-outlined text-[17px] lg:text-[18px]">hotel</span>
+                <span class="lg:hidden">+ Hotel</span>
+                <span class="hidden lg:inline">Transport + Hotel</span>
+              </button>
+            </div>
+            <div class="hidden lg:grid pt-2 border-t border-line grid-cols-2 gap-2">
+              <button type="button" id="quick-armada-btn" class="px-2.5 py-2 rounded-xl bg-light-primary/5 text-light-primary text-[11px] font-semibold hover:bg-light-primary/10 cursor-pointer flex items-center justify-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">directions_car</span>Armada
+              </button>
+              <button type="button" id="quick-paket-btn" class="px-2.5 py-2 rounded-xl bg-light-primary/5 text-light-primary text-[11px] font-semibold hover:bg-light-primary/10 cursor-pointer flex items-center justify-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">inventory_2</span>Paket
+              </button>
+            </div>
+          </article>
+
+          <!-- Fasilitas Private Trip -->
+          <article id="private-facility-card" hidden class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2">
+            <header class="border-b border-line pb-1.5 flex items-center justify-between">
+              <h2 class="text-xs sm:text-sm font-bold text-light-primary">Fasilitas Private Trip</h2>
+              <span id="car-count-badge" class="px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[10px] font-bold tabular-nums">1 Mobil</span>
+            </header>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-[10px] sm:text-[11px]">
+              <div>
+                <p class="font-semibold text-success mb-0.5">Include</p>
+                <ul id="facility-include-list" class="space-y-0.5 text-ink-muted list-disc pl-3.5 leading-snug"></ul>
+              </div>
+              <div>
+                <p class="font-semibold text-danger mb-0.5">Exclude</p>
+                <ul id="facility-exclude-list" class="space-y-0.5 text-ink-muted list-disc pl-3.5 leading-snug"></ul>
+              </div>
+            </div>
+          </article>
+        </aside>
+
+        <!-- Center Column: Form & Breakdown -->
+        <section class="lg:col-span-5 flex flex-col gap-2.5 sm:gap-4">
+          <article class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3">
+            <header class="border-b border-line pb-2">
+              <h1 id="active-mode-title" class="text-[15px] sm:text-lg font-extrabold italic text-light-primary leading-tight">Kalkulator Open Trip</h1>
+              <p id="active-mode-desc" class="text-[11px] font-medium text-ink-muted mt-0.5 leading-snug">Hitung harga jual per orang berdasarkan jumlah peserta yang diinput.</p>
+            </header>
+
+            <div class="grid grid-cols-6 gap-2 sm:gap-2.5">
+              <label class="col-span-6 flex flex-col gap-0.5">
+                <span class="text-[11px] font-semibold text-ink">Nama Paket / Penawaran</span>
+                <input id="trip-name" type="text" value="Open Trip Sawarna Beach 2H1M" class="w-full rounded-xl border border-line bg-surface-soft px-3 py-2 text-[12px] sm:text-[13px] font-semibold text-ink focus:bg-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/15">
+              </label>
+
+              <label class="col-span-2 flex flex-col gap-0.5">
+                <span id="pax-label" class="text-[10px] sm:text-[11px] font-semibold text-ink truncate">Peserta (Pax)</span>
+                <input id="trip-pax" type="number" min="1" value="12" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[12px] sm:text-[13px] font-bold tabular-nums text-center focus:bg-surface focus:border-light-primary">
+              </label>
+              <label class="col-span-2 flex flex-col gap-0.5">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-ink truncate">Durasi (Hr)</span>
+                <input id="trip-days" type="number" min="1" value="2" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[12px] sm:text-[13px] font-bold tabular-nums text-center focus:bg-surface focus:border-light-primary">
+              </label>
+              <label class="col-span-2 flex flex-col gap-0.5">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-ink truncate">Margin (%)</span>
+                <input id="trip-margin" type="number" min="0" max="200" value="20" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[12px] sm:text-[13px] font-bold text-light-primary tabular-nums text-center focus:bg-surface focus:border-light-primary">
+              </label>
+
+              <label class="col-span-2 flex flex-col gap-0.5">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-ink">Diskon (%)</span>
+                <input id="trip-discount-pct" type="number" min="0" max="100" step="0.5" value="0" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[12px] sm:text-[13px] font-semibold tabular-nums text-center focus:bg-surface focus:border-light-primary">
+              </label>
+              <label class="col-span-4 flex flex-col gap-0.5">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-ink">Diskon (Rp)</span>
+                <input id="trip-discount" type="number" min="0" step="50000" value="0" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[12px] sm:text-[13px] font-semibold tabular-nums text-right focus:bg-surface focus:border-light-primary">
+              </label>
+
+              <!-- Jumlah Kendaraan Otomatis + TL Tambahan (Compact 2-Col) -->
+              <div id="vehicle-count-wrap" class="col-span-6 grid grid-cols-2 gap-2 rounded-xl border border-line bg-surface-soft p-2 sm:p-2.5">
+                <div class="flex flex-col gap-1 pr-2 border-r border-line/80">
+                  <div class="h-5 flex items-center justify-between gap-1">
+                    <span class="text-[10px] sm:text-[11px] font-semibold text-ink">Kendaraan</span>
+                    <button id="vehicle-auto-reset-btn" type="button" title="Kembali ke hitung otomatis" class="px-1.5 py-0.5 rounded-md border border-line bg-surface text-[9px] font-bold text-light-primary hover:bg-light-primary hover:text-white cursor-pointer transition leading-none">Auto</button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input id="vehicle-count" type="number" min="1" value="2" class="w-full rounded-lg border border-line bg-surface px-2 py-1 text-xs font-extrabold text-light-primary tabular-nums text-center focus:border-light-primary">
+                  </div>
+                  <span id="vehicle-auto-hint" class="text-[9px] font-medium text-ink-muted leading-tight truncate">Auto (8–14 pax = 2)</span>
+                </div>
+
+                <div class="flex flex-col gap-1 pl-0.5">
+                  <div class="h-5 flex items-center justify-between gap-1">
+                    <span class="text-[10px] sm:text-[11px] font-semibold text-ink">TL Tambahan</span>
+                  </div>
+                  <input id="extra-tl-count" type="number" min="0" value="0" class="w-full rounded-lg border border-line bg-surface px-2 py-1 text-xs font-extrabold text-warning tabular-nums text-center focus:border-light-primary">
+                  <span id="crew-total-hint" class="text-[9px] font-medium text-ink-muted leading-tight truncate">Total Kru: 2</span>
+                </div>
+              </div>
+
+              <label id="selected-armada-wrap" class="col-span-6 flex flex-col gap-0.5">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-ink">Isi Cepat Armada dari Master</span>
+                <select id="armada-select" class="w-full rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-[11px] sm:text-xs font-semibold focus:bg-surface focus:border-light-primary">
+                  <option value="">-- Pilih unit untuk isi cepat --</option>
+                </select>
+              </label>
+            </div>
+          </article>
+
+          <!-- ==================== PANEL ALAT BANTU: KALKULATOR BBM ==================== -->
+          <article id="bbm-calculator-card" class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden">
+            <button id="bbm-toggle-btn" type="button" aria-expanded="false" aria-controls="bbm-panel-body" class="w-full px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 text-left hover:bg-surface-soft/70 transition cursor-pointer">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">local_gas_station</span>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-light-primary leading-tight">Kalkulator BBM</h2>
+                  <p class="text-[10px] font-medium text-ink-muted truncate">Estimasi bahan bakar per mobil</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="bbm-header-badge" class="px-2 py-0.5 rounded-full bg-sky-accent/15 text-light-primary text-[10px] font-bold tabular-nums whitespace-nowrap">Rp 250.000 × 2</span>
+                <span id="bbm-chevron" class="material-symbols-outlined text-[18px] text-ink-muted transition-transform duration-200">expand_more</span>
+              </div>
+            </button>
+
+            <div id="bbm-panel-body" hidden class="border-t border-line px-3 sm:px-4 py-3 flex flex-col gap-2.5 bg-surface-soft/40">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Konsumsi (km/L)</span>
+                  <input id="bbm-km-per-liter" type="number" min="1" step="0.5" value="10" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:border-light-primary">
+                </label>
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Harga BBM (Rp/L)</span>
+                  <input id="bbm-price-per-liter" type="number" min="0" step="100" value="10000" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:border-light-primary">
+                </label>
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Jarak 1 Arah (km)</span>
+                  <input id="bbm-distance-km" type="number" min="0" step="1" value="85" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:border-light-primary">
+                </label>
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Buffer BBM (%)</span>
+                  <input id="bbm-buffer-pct" type="number" min="0" max="100" step="5" value="25" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:border-light-primary">
+                </label>
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Pembulatan Atas</span>
+                  <select id="bbm-rounding" class="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold focus:border-light-primary">
+                    <option value="0">Tanpa</option>
+                    <option value="10000">Rp 10.000</option>
+                    <option value="50000" selected>Rp 50.000</option>
+                    <option value="100000">Rp 100.000</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold text-ink">Jumlah Mobil</span>
+                  <div class="flex items-center gap-1">
+                    <input id="bbm-vehicle-count" type="number" min="1" value="2" class="w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-bold text-light-primary tabular-nums text-center focus:border-light-primary">
+                    <button id="bbm-sync-car-btn" type="button" title="Ikuti jumlah kendaraan di Kalkulator" class="px-2 py-1.5 rounded-lg border border-line bg-surface text-[10px] font-semibold text-ink-muted hover:text-light-primary cursor-pointer shrink-0">Auto</button>
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-2.5 py-1.5">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="bbm-round-trip" type="checkbox" checked class="w-3.5 h-3.5 rounded border-line text-light-primary focus:ring-light-primary/30">
+                  <span class="text-[11px] font-semibold text-ink">Pulang-Pergi (PP ×2)</span>
+                </label>
+                <span id="bbm-total-km-label" class="text-[11px] font-bold text-light-primary tabular-nums">Jarak PP: 170 km</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <div class="rounded-xl border border-line bg-surface p-2">
+                  <p class="text-[9px] font-medium text-ink-muted">Liter Dasar</p>
+                  <p id="bbm-base-liters" class="text-[11px] font-bold text-ink tabular-nums mt-0.5">17,00 L</p>
+                </div>
+                <div class="rounded-xl border border-line bg-surface p-2">
+                  <p class="text-[9px] font-medium text-ink-muted">Liter + Buffer</p>
+                  <p id="bbm-buffer-liters" class="text-[11px] font-bold text-light-primary tabular-nums mt-0.5">21,25 L</p>
+                </div>
+                <div class="rounded-xl border border-line bg-surface p-2">
+                  <p class="text-[9px] font-medium text-ink-muted">Mentah / Mobil</p>
+                  <p id="bbm-raw-cost" class="text-[11px] font-bold text-ink tabular-nums mt-0.5">Rp 212.500</p>
+                </div>
+                <div class="rounded-xl border border-light-primary/25 bg-light-primary/5 p-2">
+                  <p class="text-[9px] font-semibold text-light-primary">Estimasi / Mobil</p>
+                  <p id="bbm-rounded-cost" class="text-[11px] font-extrabold text-light-primary tabular-nums mt-0.5">Rp 250.000</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-line">
+                <div>
+                  <p class="text-[9px] font-medium text-ink-muted">Total BBM Semua Mobil</p>
+                  <p id="bbm-grand-total" class="text-sm font-extrabold italic text-light-primary tabular-nums">Rp 500.000</p>
+                </div>
+                <button id="bbm-apply-btn" type="button" class="inline-flex items-center gap-1 bg-light-primary text-white px-3.5 py-2 rounded-xl text-[11px] font-semibold shadow-sm hover:bg-light-primary-container active:scale-[0.98] transition cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]">check_circle</span>
+                  <span>Terapkan ke HPP</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== KOMPONEN BIAYA (HPP) ==================== -->
+          <article class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2.5">
+            <header class="flex flex-col gap-2 border-b border-line pb-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-xs sm:text-sm font-bold text-light-primary leading-tight">Komponen Biaya (HPP)</h2>
+                  <p class="text-[10px] font-medium text-ink-muted">Pilih nama biaya &amp; auto-sinkron Qty</p>
+                </div>
+                <span id="cost-count-pill" class="px-2 py-0.5 rounded-full bg-surface-soft border border-line text-[10px] font-semibold text-ink-muted tabular-nums shrink-0">0 baris</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <button id="toggle-master-cost-btn" type="button" class="inline-flex items-center justify-center gap-0.5 bg-warning-container text-on-warning-container px-1.5 py-1.5 rounded-lg text-[10px] font-semibold hover:brightness-95 cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[14px]">playlist_add</span>
+                  <span>Master</span>
+                </button>
+                <button id="sync-qty-btn" type="button" title="Sinkronkan ulang Qty otomatis ke Pax, Kru & Mobil" class="inline-flex items-center justify-center gap-0.5 bg-surface-soft border border-line text-ink px-1.5 py-1.5 rounded-lg text-[10px] font-semibold hover:text-light-primary cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[14px]">sync</span>
+                  <span>Sync</span>
+                </button>
+                <button id="add-fixed-btn" type="button" class="inline-flex items-center justify-center gap-0.5 bg-light-primary/10 text-light-primary px-1.5 py-1.5 rounded-lg text-[10px] font-semibold hover:bg-light-primary/15 active:scale-95 transition cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[14px]">add</span>
+                  <span>Tetap</span>
+                </button>
+                <button id="add-var-btn" type="button" class="inline-flex items-center justify-center gap-0.5 bg-sky-accent/15 text-light-primary px-1.5 py-1.5 rounded-lg text-[10px] font-semibold hover:bg-sky-accent/25 active:scale-95 transition cursor-pointer whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[14px]">add</span>
+                  <span>Variabel</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Form Tambah & Hapus Master Nama Biaya -->
+            <form id="master-cost-form" hidden class="rounded-xl border border-warning/30 bg-warning-container/30 p-2.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-on-warning-container">Tambah Nama Biaya ke Dropdown</span>
+                <button type="button" id="close-master-cost-btn" class="text-on-warning-container hover:opacity-70 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">close</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-12 gap-1.5">
+                <input id="mc-label" type="text" required placeholder="Contoh: Retribusi Pantai / Snack" class="col-span-2 sm:col-span-5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[11px] font-medium focus:border-light-primary">
+                <select id="mc-cost-type" class="col-span-1 sm:col-span-3 rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold focus:border-light-primary">
+                  <option value="fixed">Tetap</option>
+                  <option value="variable">Variabel</option>
+                </select>
+                <select id="mc-basis" class="col-span-1 sm:col-span-4 rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold focus:border-light-primary">
+                  <option value="pax">Auto Pax</option>
+                  <option value="crew">Auto Kru</option>
+                  <option value="vehicle">Auto Mobil</option>
+                  <option value="manual">Manual</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-1 bg-light-primary text-white px-3 py-1.5 rounded-lg text-[10px] font-semibold cursor-pointer hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-[14px]">save</span>
+                  <span>Simpan ke Dropdown</span>
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-warning/30 flex flex-col gap-1">
+                <span class="text-[10px] font-bold text-on-warning-container">Hapus Item dari Dropdown Master</span>
+                <div class="flex items-center gap-1.5">
+                  <select id="mc-delete-select" aria-label="Pilih nama biaya untuk dihapus" class="flex-1 min-w-0 rounded-lg border border-line bg-surface px-2 py-1.5 text-[11px] font-semibold focus:border-light-primary">
+                    <option value="">-- Pilih master biaya --</option>
+                  </select>
+                  <button type="button" id="mc-delete-btn" class="inline-flex items-center gap-1 bg-danger text-white px-2.5 py-1.5 rounded-lg text-[10px] font-semibold hover:brightness-110 cursor-pointer shrink-0">
+                    <span class="material-symbols-outlined text-[14px]">delete</span>
+                    <span>Hapus</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="cost-items-container" class="flex flex-col gap-2"></div>
+          </article>
+
+          <!-- ==================== DETAIL RINCIAN BIAYA ==================== -->
+          <article class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2.5">
+            <header class="flex items-center justify-between gap-2 border-b border-line pb-2">
+              <div>
+                <h2 class="text-xs sm:text-sm font-bold text-light-primary leading-tight">Detail Rincian Biaya</h2>
+                <p class="text-[10px] font-medium text-ink-muted">Komposisi per kategori &amp; per pax</p>
+              </div>
+              <span id="detail-item-count" class="px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[10px] font-semibold tabular-nums">0 item</span>
+            </header>
+            <div id="category-breakdown" class="grid grid-cols-2 gap-1.5 sm:gap-2"></div>
+            <div class="overflow-x-auto rounded-xl border border-line">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-soft border-b border-line">
+                  <tr>
+                    <th class="px-2.5 py-1.5 text-[10px] font-semibold text-ink-muted">Komponen</th>
+                    <th class="px-2 py-1.5 text-[10px] font-semibold text-ink-muted text-right whitespace-nowrap">Subtotal</th>
+                    <th class="px-2.5 py-1.5 text-[10px] font-semibold text-ink-muted text-right whitespace-nowrap">/ Pax</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-table-body" class="divide-y divide-line"></tbody>
+                <tfoot class="bg-surface-soft border-t border-line">
+                  <tr>
+                    <td class="px-2.5 py-2 text-[11px] font-bold text-light-primary">Total HPP</td>
+                    <td id="detail-total-hpp" class="px-2 py-2 text-[11px] font-bold text-light-primary tabular-nums text-right whitespace-nowrap">Rp 0</td>
+                    <td id="detail-total-per-pax" class="px-2.5 py-2 text-[11px] font-bold text-light-primary tabular-nums text-right whitespace-nowrap">Rp 0</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column: Sticky Summary -->
+        <aside id="summary-card" class="lg:col-span-4 lg:sticky lg:top-[72px] flex flex-col gap-3 scroll-mt-16">
+          <article class="bg-surface rounded-2xl border border-line shadow-[0_12px_32px_-12px_rgba(0,39,77,0.14)] p-3 sm:p-5 flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-2 border-b border-line pb-2">
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-bold text-light-primary leading-tight">Ringkasan Harga Jual</h2>
+                <p id="summary-subtitle" class="text-[10px] font-medium text-ink-muted truncate mt-0.5">Open Trip · 12 Pax · 2 Hari · 2 Mobil · 2 Kru</p>
+              </div>
+              <span id="margin-badge" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-[10px] font-semibold whitespace-nowrap shrink-0">Margin Sehat</span>
+            </header>
+
+            <div class="bg-gradient-to-br from-light-primary to-light-primary-container text-white rounded-2xl p-3.5 sm:p-5 flex flex-col gap-0.5 shadow-inner">
+              <span id="per-pax-label" class="text-[11px] font-medium text-white/80">Harga Jual per Pax</span>
+              <p id="price-per-pax" class="text-[28px] sm:text-4xl font-extrabold italic tracking-tight tabular-nums leading-tight">Rp 0</p>
+              <div class="flex items-center justify-between pt-2 mt-1.5 border-t border-white/15">
+                <span id="total-group-label" class="text-[11px] font-medium text-white/80">Total Harga Jual Paket</span>
+                <span id="total-selling-price" class="text-xs sm:text-sm font-bold tabular-nums">Rp 0</span>
+              </div>
+            </div>
+
+            <dl class="flex flex-col text-[11px] sm:text-xs">
+              <div class="flex items-center justify-between py-1.5 border-b border-line">
+                <dt class="font-medium text-ink-muted">Total HPP</dt>
+                <dd id="total-hpp" class="font-semibold tabular-nums text-ink">Rp 0</dd>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-line">
+                <dt class="font-medium text-ink-muted">HPP per Pax / Unit</dt>
+                <dd id="hpp-per-pax" class="font-semibold tabular-nums text-ink">Rp 0</dd>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-line">
+                <dt class="font-medium text-ink-muted">Diskon</dt>
+                <dd id="total-discount" class="font-semibold text-danger tabular-nums">- Rp 0</dd>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <dt id="profit-label" class="font-medium text-ink-muted">Estimasi Profit Bersih (0.0%)</dt>
+                <dd id="total-profit" class="font-semibold text-success tabular-nums">+ Rp 0</dd>
+              </div>
+            </dl>
+
+            <!-- Simulasi BEP / Titik Impas (Khusus Open Trip) -->
+            <div id="bep-box" hidden class="rounded-xl border border-line bg-surface-soft p-2.5 sm:p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[9px] font-bold uppercase tracking-wide text-ink-muted">Titik Impas (BEP)</p>
+                  <p id="bep-min-pax" class="text-[15px] sm:text-lg font-extrabold italic text-danger leading-tight tabular-nums">Min. - peserta</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[9px] font-semibold">Agar nggak rugi</span>
+              </div>
+              <div id="bep-scenarios" class="grid grid-cols-4 gap-1 sm:gap-1.5"></div>
+              <p id="bep-note" class="text-[9px] sm:text-[10px] font-medium text-ink-muted leading-snug"></p>
+            </div>
+
+            <footer class="pt-2 border-t border-line flex flex-col gap-1.5">
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="save-trip-btn" type="button" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-light-primary text-white px-3 py-2.5 rounded-xl text-xs font-semibold shadow-md shadow-light-primary/20 hover:bg-light-primary-container active:scale-[0.98] transition cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">save</span>
+                  <span>Simpan Trip</span>
+                </button>
+                <button id="reset-btn" type="button" class="inline-flex items-center justify-center bg-surface-soft text-ink px-2.5 py-2.5 rounded-xl border border-line text-xs font-semibold hover:bg-line/50 active:scale-[0.98] transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+              <button id="copy-quote-btn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-success-container text-on-success-container px-3 py-2.5 rounded-xl text-xs font-semibold hover:brightness-95 active:scale-[0.98] transition cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                <span>Salin Penawaran WA</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: DAFTAR ARMADA ==================== -->
+    <main id="view-armada" hidden class="flex-1 w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 py-3 sm:py-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-2xl font-extrabold italic text-light-primary leading-tight">Daftar Armada</h1>
+          <p class="text-[11px] font-medium text-ink-muted truncate">Master unit kendaraan (AT-01 dst.).</p>
+        </div>
+        <button id="add-armada-toggle" type="button" class="inline-flex items-center gap-1 bg-light-primary text-white px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold shadow-sm hover:bg-light-primary-container active:scale-95 cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>Tambah</span>
+        </button>
+      </div>
+
+      <form id="armada-form" hidden class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <input id="arm-edit-id" type="hidden" value="">
+        <label class="col-span-2 sm:col-span-1 flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Nama Armada</span>
+          <input id="arm-name" type="text" required placeholder="Contoh: Toyota Avanza 2012" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-medium">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Kapasitas (Pax)</span>
+          <input id="arm-seat" type="number" min="1" value="7" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Plat No</span>
+          <input id="arm-plat" type="text" required placeholder="B 1234 XYZ" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold uppercase">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Tarif 24 Jam (Rp)</span>
+          <input id="arm-rate24" type="number" min="0" step="50000" value="850000" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Tarif 12 Jam (Rp)</span>
+          <input id="arm-rate12" type="number" min="0" step="50000" value="550000" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="col-span-2 sm:col-span-1 flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Status</span>
+          <select id="arm-status" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold">
+            <option value="Aktif">Aktif</option>
+            <option value="Perawatan">Perawatan</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+          </select>
+        </label>
+        <div class="col-span-2 sm:col-span-3 flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancel-armada-btn" class="px-3.5 py-2 rounded-xl border border-line text-xs font-semibold cursor-pointer hover:bg-surface-soft">Batal</button>
+          <button type="submit" id="arm-submit-btn" class="bg-light-primary text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:bg-light-primary-container">Simpan Armada</button>
+        </div>
+      </form>
+
+      <div id="armada-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4"></div>
+    </main>
+
+    <!-- ==================== VIEW 4: DAFTAR PAKET ==================== -->
+    <main id="view-paket" hidden class="flex-1 w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 py-3 sm:py-5 flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h1 class="text-lg sm:text-2xl font-extrabold italic text-light-primary leading-tight">Daftar Paket</h1>
+            <p class="text-[11px] font-medium text-ink-muted">Katalog standar Open Trip &amp; Private Trip.</p>
+          </div>
+          <button id="add-paket-toggle" type="button" class="sm:hidden inline-flex items-center gap-1 bg-light-primary text-white px-3 py-2 rounded-xl text-[11px] font-semibold cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Tambah</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 justify-between sm:justify-end">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-pfilter="all" class="paket-filter-btn px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap">Semua</button>
+            <button type="button" data-pfilter="open-trip" class="paket-filter-btn px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[11px] font-semibold cursor-pointer whitespace-nowrap">Open Trip</button>
+            <button type="button" data-pfilter="private-trip" class="paket-filter-btn px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[11px] font-semibold cursor-pointer whitespace-nowrap">Private Trip</button>
+          </div>
+          <button id="add-paket-toggle-desktop" type="button" class="hidden sm:inline-flex items-center gap-1 bg-light-primary text-white px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:bg-light-primary-container shrink-0">
+            <span class="material-symbols-outlined text-[17px]">add</span>
+            <span>Tambah Paket</span>
+          </button>
+        </div>
+      </div>
+
+      <form id="paket-form" hidden class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <input id="pkg-edit-id" type="hidden" value="">
+        <label class="col-span-2 flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Nama Paket</span>
+          <input id="pkg-name" type="text" required placeholder="Contoh: Open Trip Sawarna 2H1M" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-medium">
+        </label>
+        <label class="col-span-2 sm:col-span-1 flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Jenis Layanan</span>
+          <select id="pkg-service" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold">
+            <option value="open-trip">Open Trip</option>
+            <option value="private-trip">Private Trip</option>
+            <option value="transport">Jasa Transportasi</option>
+            <option value="transport-hotel">Transportasi &amp; Akomodasi</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Pax / Unit</span>
+          <input id="pkg-pax" type="number" min="1" value="12" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Durasi (Hr)</span>
+          <input id="pkg-days" type="number" min="1" value="2" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Margin (%)</span>
+          <input id="pkg-margin" type="number" min="0" max="200" value="20" required class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <label class="flex flex-col gap-0.5">
+          <span class="text-[11px] font-semibold">Diskon (Rp)</span>
+          <input id="pkg-discount" type="number" min="0" step="50000" value="0" class="rounded-xl border border-line bg-surface-soft px-2.5 py-2 text-xs font-semibold tabular-nums">
+        </label>
+        <div class="col-span-2 sm:col-span-3 flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancel-paket-btn" class="px-3.5 py-2 rounded-xl border border-line text-xs font-semibold cursor-pointer hover:bg-surface-soft">Batal</button>
+          <button type="submit" id="pkg-submit-btn" class="bg-light-primary text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer hover:bg-light-primary-container">Simpan Paket</button>
+        </div>
+      </form>
+
+      <div id="paket-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4"></div>
+    </main>
+
+    <!-- ==================== VIEW 5: PRICELIST ==================== -->
+    <main id="view-pricelist" hidden class="flex-1 w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 py-3 sm:py-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-2xl font-extrabold italic text-light-primary leading-tight">Pricelist Resmi</h1>
+          <p class="text-[11px] font-medium text-ink-muted truncate">Harga jual publik (OT, PT, JT, JTA).</p>
+        </div>
+        <button id="copy-all-pricelist-btn" type="button" class="inline-flex items-center gap-1 bg-success-container text-on-success-container px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold hover:brightness-95 active:scale-95 cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[16px]">content_copy</span>
+          <span>Salin WA</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-plfilter="all" class="pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Semua</button>
+        <button type="button" data-plfilter="open-trip" class="pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Open</button>
+        <button type="button" data-plfilter="private-trip" class="pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Private</button>
+        <button type="button" data-plfilter="transport" class="pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Transport</button>
+        <button type="button" data-plfilter="transport-hotel" class="pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">+ Hotel</button>
+      </div>
+
+      <!-- Mobile Card List (Zero Horizontal Scroll) -->
+      <div id="pricelist-mobile-list" class="md:hidden flex flex-col gap-2"></div>
+
+      <!-- Desktop Table -->
+      <article class="hidden md:block bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-soft border-b border-line">
+              <tr>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted">Kode</th>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted">Kategori</th>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted">Nama Paket / Layanan</th>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted text-right">Kapasitas</th>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted text-right">Harga Jual</th>
+                <th class="px-4 py-3 text-[11px] font-semibold text-ink-muted text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pricelist-tbody" class="divide-y divide-line"></tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+
+    <!-- ==================== VIEW 6: RIWAYAT TRIP ==================== -->
+    <main id="view-history" hidden class="flex-1 w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 py-3 sm:py-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-2xl font-extrabold italic text-light-primary leading-tight">Riwayat Trip</h1>
+          <p class="text-[11px] font-medium text-ink-muted truncate">Draft HPP &amp; status penawaran tersimpan.</p>
+        </div>
+        <button id="back-to-calc-btn" type="button" class="inline-flex items-center gap-1 bg-light-primary text-white px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold shadow-sm hover:bg-light-primary-container active:scale-95 transition cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>Baru</span>
+        </button>
+      </div>
+
+      <!-- Compact 3-Column KPI Strip even on Mobile -->
+      <section class="grid grid-cols-3 gap-1.5 sm:gap-4">
+        <article class="bg-surface rounded-xl sm:rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2.5 sm:p-4 flex flex-col gap-0.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] sm:text-xs font-semibold text-ink-muted truncate">Tersimpan</span>
+            <span class="material-symbols-outlined text-[15px] sm:text-[20px] text-light-primary">folder_open</span>
+          </div>
+          <p id="stat-total-count" class="text-[13px] sm:text-2xl font-extrabold italic text-light-primary tabular-nums leading-tight truncate">0 Paket</p>
+        </article>
+        <article class="bg-surface rounded-xl sm:rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2.5 sm:p-4 flex flex-col gap-0.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] sm:text-xs font-semibold text-ink-muted truncate">Disetujui</span>
+            <span class="material-symbols-outlined text-[15px] sm:text-[20px] text-success">verified</span>
+          </div>
+          <p id="stat-approved-value" class="text-[13px] sm:text-2xl font-extrabold italic text-light-primary tabular-nums leading-tight truncate">Rp 0</p>
+          <p id="stat-approved-count" class="text-[9px] sm:text-[11px] font-medium text-success tabular-nums truncate">0 paket</p>
+        </article>
+        <article class="bg-surface rounded-xl sm:rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2.5 sm:p-4 flex flex-col gap-0.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] sm:text-xs font-semibold text-ink-muted truncate">Avg Margin</span>
+            <span class="material-symbols-outlined text-[15px] sm:text-[20px] text-sky-accent">trending_up</span>
+          </div>
+          <p id="stat-avg-margin" class="text-[13px] sm:text-2xl font-extrabold italic text-light-primary tabular-nums leading-tight">0.0%</p>
+        </article>
+      </section>
+
+      <article class="bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2.5 sm:p-4 flex flex-col gap-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line pb-2.5">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-filter-service="all" class="filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Semua</button>
+            <button type="button" data-filter-service="Open Trip" class="filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-soft text-ink-muted text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Open</button>
+            <button type="button" data-filter-service="Private Trip" class="filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-soft text-ink-muted text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Private</button>
+            <button type="button" data-filter-service="Jasa Transportasi" class="filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-soft text-ink-muted text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">Transport</button>
+            <button type="button" data-filter-service="Transportasi &amp; Akomodasi" class="filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-soft text-ink-muted text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap">+ Hotel</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="relative flex-1 sm:flex-initial">
+              <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-muted text-[16px] pointer-events-none">search</span>
+              <input id="search-trip-input" type="search" placeholder="Cari paket..." class="w-full sm:w-44 rounded-lg border border-line bg-surface-soft pl-8 pr-2.5 py-1.5 text-[11px] font-medium focus:bg-surface focus:border-light-primary">
+            </div>
+            <select id="status-filter-select" aria-label="Filter Status" class="rounded-lg border border-line bg-surface-soft px-2.5 py-1.5 text-[11px] font-semibold">
+              <option value="all">Semua Status</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Terkirim">Terkirim</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mobile Card List (Zero Horizontal Scroll) -->
+        <div id="saved-trips-mobile" class="md:hidden flex flex-col gap-2"></div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-line">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-soft border-b border-line">
+              <tr>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted">Kode &amp; Nama Paket</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted">Layanan</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted text-right">Pax / Hari</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted text-right">Total HPP</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted text-right">Margin</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted text-right">Harga Jual</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted">Status</th>
+                <th class="px-4 py-2.5 text-[11px] font-semibold text-ink-muted text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="saved-trips-tbody" class="divide-y divide-line"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" hidden class="py-8 text-center flex flex-col items-center gap-1.5">
+          <span class="material-symbols-outlined text-3xl text-ink-muted">search_off</span>
+          <p class="text-xs font-semibold text-ink">Belum ada trip yang cocok dengan filter</p>
+        </div>
+      </article>
+    </main>
+
+    <!-- ==================== MOBILE STICKY SUMMARY BAR (KALKULATOR ONLY) ==================== -->
+    <div id="mobile-sticky-summary" class="lg:hidden fixed inset-x-2 z-30 mob-calc-bar-offset">
+      <div class="max-w-lg mx-auto bg-light-primary text-white rounded-2xl px-3 py-2 shadow-[0_10px_28px_-8px_rgba(0,39,77,0.5)] border border-white/10 flex items-center justify-between gap-2">
+        <button type="button" id="mob-jump-summary-btn" class="flex-1 min-w-0 text-left flex flex-col leading-tight cursor-pointer">
+          <div class="flex items-center gap-1.5">
+            <span id="mob-bar-unit-label" class="text-[9px] font-medium text-white/75 uppercase tracking-wide">Jual / Pax</span>
+            <span id="mob-bar-margin" class="px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[9px] font-bold tabular-nums">20%</span>
+          </div>
+          <span id="mob-bar-price" class="text-[15px] font-extrabold italic tabular-nums truncate">Rp 0</span>
+        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="mob-quick-copy-btn" aria-label="Salin Penawaran WA" class="inline-flex items-center justify-center h-8 px-2.5 rounded-xl bg-emerald-500/20 text-emerald-100 border border-emerald-300/25 text-[10px] font-semibold gap-1 active:scale-95 transition cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">content_copy</span>
+            <span>WA</span>
+          </button>
+          <button type="button" id="mob-quick-detail-btn" class="inline-flex items-center justify-center h-8 px-2.5 rounded-xl bg-white text-light-primary text-[10px] font-bold gap-0.5 active:scale-95 transition cursor-pointer">
+            <span>Detail</span>
+            <span class="material-symbols-outlined text-[15px]">arrow_downward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAV BAR (5 MENU) ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-1 pt-1 safe-bottom shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.14)]">
+      <div class="grid grid-cols-5 gap-0.5 max-w-lg mx-auto">
+        <button type="button" data-view="calculator" class="mnav-btn is-active flex flex-col items-center justify-center py-1.5 rounded-xl text-light-primary bg-light-primary/10 font-semibold text-[10px] cursor-pointer transition">
+          <span class="material-symbols-outlined text-[20px]">calculate</span>
+          <span class="mt-0.5 leading-none">Kalkulator</span>
+        </button>
+        <button type="button" data-view="armada" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted font-medium text-[10px] cursor-pointer transition">
+          <span class="material-symbols-outlined text-[20px]">directions_car</span>
+          <span class="mt-0.5 leading-none">Armada</span>
+        </button>
+        <button type="button" data-view="paket" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted font-medium text-[10px] cursor-pointer transition">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span class="mt-0.5 leading-none">Paket</span>
+        </button>
+        <button type="button" data-view="pricelist" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted font-medium text-[10px] cursor-pointer transition">
+          <span class="material-symbols-outlined text-[20px]">sell</span>
+          <span class="mt-0.5 leading-none">Pricelist</span>
+        </button>
+        <button type="button" data-view="history" class="mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted font-medium text-[10px] cursor-pointer transition">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="mt-0.5 leading-none">Riwayat</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODERN CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-[110] flex items-center justify-center p-4">
+    <div id="confirm-backdrop" class="fixed inset-0 bg-navy/60 backdrop-blur-[2px] transition-opacity"></div>
+    <article class="modal-enter relative z-10 w-full max-w-sm rounded-3xl bg-surface border border-line shadow-[0_24px_60px_-15px_rgba(9,13,22,0.45)] p-5 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-2xl bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span id="confirm-icon" class="material-symbols-outlined text-[22px]">delete_forever</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 id="confirm-modal-title" class="text-[15px] font-extrabold text-ink leading-snug">Konfirmasi Hapus</h2>
+          <p id="confirm-modal-message" class="text-xs font-medium text-ink-muted mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-line bg-surface-soft text-xs font-semibold text-ink hover:bg-line/60 cursor-pointer transition">
+          Batal
+        </button>
+        <button id="confirm-ok-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger text-white text-xs font-semibold shadow-md shadow-danger/25 hover:brightness-110 active:scale-[0.98] cursor-pointer transition">
+          <span id="confirm-ok-label">Hapus</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ahd_costing_trips_v2';
+      const ARMADA_KEY = 'ahd_costing_armada_v2';
+      const PACKAGES_KEY = 'ahd_costing_packages_v3';
+      const MASTER_COSTS_KEY = 'ahd_costing_master_costs_v1';
+      const VEHICLE_SEATS = 7;
+
+      const DEFAULT_MASTER_COSTS = [
+        { label: 'Mobil (PP) / Sewa Unit', category: 'Transportasi', costType: 'fixed', basis: 'vehicle' },
+        { label: 'Supir', category: 'Transportasi', costType: 'fixed', basis: 'vehicle' },
+        { label: 'TL / Crew', category: 'Operasional', costType: 'fixed', basis: 'crew' },
+        { label: 'BBM (PP)', category: 'Transportasi', costType: 'fixed', basis: 'vehicle' },
+        { label: 'Tol (PP)', category: 'Transportasi', costType: 'fixed', basis: 'manual' },
+        { label: 'Parkir (Selama Perjalanan)', category: 'Transportasi', costType: 'fixed', basis: 'manual' },
+        { label: 'Penjemputan & Pengantaran', category: 'Transportasi', costType: 'fixed', basis: 'manual' },
+        { label: 'Dokumentasi (Kamera)', category: 'Akomodasi & Fasilitas', costType: 'fixed', basis: 'manual' },
+        { label: 'Parkir Mobil R4 (Tanjung Layar)', category: 'Wisata', costType: 'fixed', basis: 'vehicle' },
+        { label: 'Tiket Masuk Kru (Tanjung Layar)', category: 'Wisata', costType: 'fixed', basis: 'crew' },
+        { label: 'Tiket Masuk Peserta (Tanjung Layar)', category: 'Wisata', costType: 'variable', basis: 'pax' },
+        { label: 'Pantai Goa Langir', category: 'Wisata', costType: 'variable', basis: 'pax' },
+        { label: 'Pantai Karang Bokor', category: 'Wisata', costType: 'variable', basis: 'pax' },
+        { label: 'Makan (Pagi)', category: 'Konsumsi', costType: 'variable', basis: 'pax' },
+        { label: 'Air Mineral', category: 'Konsumsi', costType: 'variable', basis: 'pax' },
+        { label: 'Sewa MPV (Avanza/Ertiga) + Driver', category: 'Transportasi', costType: 'fixed', basis: 'vehicle' },
+        { label: 'BBM, Tol & Parkir', category: 'Transportasi', costType: 'fixed', basis: 'manual' },
+        { label: 'Tiket Wisata & Konsumsi', category: 'Operasional', costType: 'variable', basis: 'pax' }
+      ];
+
+      const DEFAULT_ARMADA = [
+        { id: 'AT-01', name: 'Toyota Avanza', seat: 7, rate24: 850000, rate12: 550000, plat: '-', status: 'Aktif' },
+        { id: 'AT-02', name: 'Suzuki Ertiga / R3', seat: 7, rate24: 850000, rate12: 550000, plat: '-', status: 'Aktif' },
+        { id: 'AT-03', name: 'Toyota HiAce / Elf Short', seat: 12, rate24: 1800000, rate12: 1200000, plat: '-', status: 'Aktif' }
+      ];
+
+      const PRIVATE_FACILITIES = {
+        include: [
+          'Unit armada (Toyota Avanza / Suzuki Ertiga) + Driver/TL',
+          'BBM, tol, dan parkir rute utama',
+          'Free door-to-door pickup (radius 10 km Kedoya Selatan / Kebon Jeruk)',
+          'Dokumentasi standar & air mineral',
+          'Akomodasi & tiket wisata sesuai paket terpilih'
+        ],
+        exclude: [
+          'Pengeluaran pribadi & oleh-oleh',
+          'Tipping driver/TL (opsional)',
+          'Biaya di luar itinerary / upgrade kamar'
+        ]
+      };
+
+      const DEFAULT_PACKAGES = [
+        {
+          id: 'PKT-OT-01',
+          serviceKey: 'open-trip',
+          serviceLabel: 'Open Trip',
+          name: 'Open Trip Sawarna Beach 2H1M',
+          pax: 12, days: 2, margin: 20, discount: 0, capacity: 7,
+          items: [
+            { label: 'Mobil (PP) / Sewa Unit', category: 'Transportasi', costType: 'fixed', basis: 'vehicle', qty: 2, unit: 'Unit', unitPrice: 400000, amount: 800000 },
+            { label: 'Supir', category: 'Transportasi', costType: 'fixed', basis: 'vehicle', qty: 2, unit: 'Mobil', unitPrice: 500000, amount: 1000000 },
+            { label: 'BBM (PP)', category: 'Transportasi', costType: 'fixed', basis: 'vehicle', qty: 2, unit: 'Mobil', unitPrice: 225000, amount: 450000 },
+            { label: 'Tol (PP)', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 200000, amount: 200000 },
+            { label: 'Parkir (Selama Perjalanan)', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 50000, amount: 50000 },
+            { label: 'Penjemputan & Pengantaran', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 100000, amount: 100000 },
+            { label: 'Dokumentasi (Kamera)', category: 'Akomodasi & Fasilitas', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 200000, amount: 200000 },
+            { label: 'Parkir Mobil R4 (Tanjung Layar)', category: 'Wisata', costType: 'fixed', basis: 'vehicle', qty: 2, unit: 'Mobil', unitPrice: 0, amount: 0 },
+            { label: 'Tiket Masuk Kru (Tanjung Layar)', category: 'Wisata', costType: 'fixed', basis: 'crew', qty: 2, unit: 'Kru', unitPrice: 15000, amount: 30000 },
+            { label: 'Tiket Masuk Peserta (Tanjung Layar)', category: 'Wisata', costType: 'variable', basis: 'pax', qty: 12, unit: 'Pax', unitPrice: 15000, amount: 180000 },
+            { label: 'Pantai Goa Langir', category: 'Wisata', costType: 'variable', basis: 'pax', qty: 12, unit: 'Pax', unitPrice: 15000, amount: 180000 },
+            { label: 'Pantai Karang Bokor', category: 'Wisata', costType: 'variable', basis: 'pax', qty: 12, unit: 'Pax', unitPrice: 25000, amount: 300000 },
+            { label: 'Makan (Pagi)', category: 'Konsumsi', costType: 'variable', basis: 'pax', qty: 12, unit: 'Pax', unitPrice: 25000, amount: 300000 },
+            { label: 'Air Mineral', category: 'Konsumsi', costType: 'variable', basis: 'pax', qty: 12, unit: 'Pax', unitPrice: 6000, amount: 72000 }
+          ]
+        },
+        {
+          id: 'PKT-PT-01',
+          serviceKey: 'private-trip',
+          serviceLabel: 'Private Trip',
+          name: 'Private Trip Pantai Sawarna 1 Day',
+          pax: 7, days: 1, margin: 22, discount: 0, capacity: 7,
+          items: [
+            { label: 'Sewa MPV (Avanza/Ertiga) + Driver', category: 'Transportasi', costType: 'fixed', basis: 'vehicle', qty: 1, unit: 'Mobil', unitPrice: 850000, amount: 850000 },
+            { label: 'BBM, Tol & Parkir', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 500000, amount: 500000 },
+            { label: 'Tiket Wisata & Konsumsi', category: 'Operasional', costType: 'variable', basis: 'pax', qty: 7, unit: 'Pax', unitPrice: 79000, amount: 553000 }
+          ]
+        },
+        {
+          id: 'PKT-PT-02',
+          serviceKey: 'private-trip',
+          serviceLabel: 'Private Trip',
+          name: 'Private Trip Ujung Genteng 3H2M',
+          pax: 6, days: 3, margin: 25, discount: 0, capacity: 7,
+          items: [
+            { label: 'Charter MPV + Driver (3 Hari)', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 3, unit: 'Hari', unitPrice: 900000, amount: 2700000 },
+            { label: 'BBM, Tol & Parkir', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 950000, amount: 950000 },
+            { label: 'Resort / Homestay (2 Kamar × 2 Mlm)', category: 'Akomodasi', costType: 'fixed', basis: 'manual', qty: 4, unit: 'Kamar/Mlm', unitPrice: 600000, amount: 2400000 },
+            { label: 'Dokumentasi & Operasional', category: 'Operasional', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 1200000, amount: 1200000 }
+          ]
+        },
+        {
+          id: 'PKT-TR-01',
+          serviceKey: 'transport',
+          serviceLabel: 'Jasa Transportasi',
+          name: 'Sewa Ertiga / Avanza Bandung 1 Hari',
+          pax: 1, days: 1, margin: 18, discount: 0, capacity: 7,
+          items: [
+            { label: 'Sewa Unit + Driver', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Hari', unitPrice: 850000, amount: 850000 },
+            { label: 'BBM & Uang Makan Driver', category: 'BBM & Tol', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 450000, amount: 450000 },
+            { label: 'Tol & Parkir', category: 'BBM & Tol', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 220000, amount: 220000 }
+          ]
+        },
+        {
+          id: 'PKT-TH-01',
+          serviceKey: 'transport-hotel',
+          serviceLabel: 'Transportasi & Akomodasi',
+          name: 'Avanza + Villa Puncak 2H1M',
+          pax: 6, days: 2, margin: 22, discount: 0, capacity: 7,
+          items: [
+            { label: 'Sewa Avanza + Driver (2 Hari)', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 2, unit: 'Hari', unitPrice: 800000, amount: 1600000 },
+            { label: 'BBM & Tol Jagorawi', category: 'Transportasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Paket', unitPrice: 500000, amount: 500000 },
+            { label: 'Villa Puncak (1 Malam)', category: 'Akomodasi', costType: 'fixed', basis: 'manual', qty: 1, unit: 'Unit', unitPrice: 1800000, amount: 1800000 }
+          ]
+        }
+      ];
+
+      const PRESET_META = {
+        'open-trip': { serviceLabel: 'Open Trip', title: 'Kalkulator Open Trip', desc: 'Hitung harga jual per orang berdasarkan jumlah peserta yang diinput.', paxLabel: 'Peserta (Pax)', perUnitLabel: 'Harga Jual per Pax', totalLabel: 'Total Harga Jual Paket', defaultPkgId: 'PKT-OT-01' },
+        'private-trip': { serviceLabel: 'Private Trip', title: 'Kalkulator Private Trip', desc: 'Jumlah kendaraan otomatis (1–7 pax = 1 mobil, 8–14 = 2 mobil, dst.).', paxLabel: 'Peserta (Pax)', perUnitLabel: 'Harga per Orang', totalLabel: 'Harga per Group', defaultPkgId: 'PKT-PT-01' },
+        'transport': { serviceLabel: 'Jasa Transportasi', title: 'Kalkulator Jasa Transportasi', desc: 'Hitung tarif sewa armada, driver, BBM, dan tol.', paxLabel: 'Jumlah Unit', perUnitLabel: 'Harga Sewa per Unit', totalLabel: 'Total Harga Sewa', defaultPkgId: 'PKT-TR-01' },
+        'transport-hotel': { serviceLabel: 'Transportasi & Akomodasi', title: 'Kalkulator Transport + Hotel', desc: 'Gabungkan sewa armada dengan penginapan.', paxLabel: 'Peserta (Pax)', perUnitLabel: 'Harga Paket per Pax', totalLabel: 'Total Harga Paket', defaultPkgId: 'PKT-TH-01' }
+      };
+
+      const SVC_CODE_MAP = {
+        'open-trip': 'OT',
+        'private-trip': 'PT',
+        'transport': 'JT',
+        'transport-hotel': 'JTA'
+      };
+
+      let masterCosts = loadJson(MASTER_COSTS_KEY, DEFAULT_MASTER_COSTS);
+      let armadaList = loadJson(ARMADA_KEY, DEFAULT_ARMADA);
+      let packages = loadJson(PACKAGES_KEY, DEFAULT_PACKAGES);
+      let trips = loadJson(STORAGE_KEY, []);
+      let currentService = 'open-trip';
+      let isVehicleManual = false;
+      let isBbmVehicleManual = false;
+      let currentItems = normalizeItems(JSON.parse(JSON.stringify((packages[0] && packages[0].items) || [])));
+      let activeServiceFilter = 'all';
+      let activeStatusFilter = 'all';
+      let activePaketFilter = 'all';
+      let activePricelistFilter = 'all';
+      let searchQuery = '';
+
+      const viewLogin = document.getElementById('view-login');
+      const appShell = document.getElementById('app-shell');
+      const mobileStickySummary = document.getElementById('mobile-sticky-summary');
+      const views = {
+        calculator: document.getElementById('view-calculator'),
+        armada: document.getElementById('view-armada'),
+        paket: document.getElementById('view-paket'),
+        pricelist: document.getElementById('view-pricelist'),
+        history: document.getElementById('view-history')
+      };
+
+      const tripNameEl = document.getElementById('trip-name');
+      const tripPaxEl = document.getElementById('trip-pax');
+      const tripDaysEl = document.getElementById('trip-days');
+      const tripMarginEl = document.getElementById('trip-margin');
+      const tripDiscountPctEl = document.getElementById('trip-discount-pct');
+      const tripDiscountEl = document.getElementById('trip-discount');
+      const vehicleCountEl = document.getElementById('vehicle-count');
+      const extraTlEl = document.getElementById('extra-tl-count');
+      const armadaSelectEl = document.getElementById('armada-select');
+      const containerEl = document.getElementById('cost-items-container');
+
+      const toggleMasterCostBtn = document.getElementById('toggle-master-cost-btn');
+      const masterCostForm = document.getElementById('master-cost-form');
+      const closeMasterCostBtn = document.getElementById('close-master-cost-btn');
+      const mcDeleteSelect = document.getElementById('mc-delete-select');
+      const mcDeleteBtn = document.getElementById('mc-delete-btn');
+
+      const bbmToggleBtn = document.getElementById('bbm-toggle-btn');
+      const bbmPanelBody = document.getElementById('bbm-panel-body');
+      const bbmChevron = document.getElementById('bbm-chevron');
+      const bbmKmPerLiterEl = document.getElementById('bbm-km-per-liter');
+      const bbmPricePerLiterEl = document.getElementById('bbm-price-per-liter');
+      const bbmDistanceKmEl = document.getElementById('bbm-distance-km');
+      const bbmBufferPctEl = document.getElementById('bbm-buffer-pct');
+      const bbmRoundingEl = document.getElementById('bbm-rounding');
+      const bbmVehicleCountEl = document.getElementById('bbm-vehicle-count');
+      const bbmRoundTripEl = document.getElementById('bbm-round-trip');
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      function saveJson(key, data) {
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
+      }
+
+      function formatIDR(num) {
+        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+      }
+
+      function formatDecimal(num) {
+        return Number(num || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function normalizeItems(items) {
+        return (items || []).map(it => {
+          const qty = Math.max(1, Number(it.qty) || 1);
+          const inferredType = it.costType || (String(it.unit || '').toLowerCase() === 'pax' ? 'variable' : 'fixed');
+          const basis = it.basis || (inferredType === 'variable' ? 'pax' : 'manual');
+          const unitPrice = Number.isFinite(Number(it.unitPrice))
+            ? Number(it.unitPrice)
+            : Math.round((Number(it.amount) || 0) / qty);
+          const amount = qty * unitPrice;
+          return {
+            label: it.label || 'Komponen',
+            category: it.category || (inferredType === 'variable' ? 'Variabel' : 'Biaya Tetap'),
+            costType: inferredType,
+            basis,
+            manualQtyLocked: Boolean(it.manualQtyLocked),
+            qty,
+            unit: it.unit || (basis === 'pax' ? 'Pax' : (basis === 'crew' ? 'Kru' : (basis === 'vehicle' ? 'Mobil' : 'Paket'))),
+            unitPrice,
+            amount
+          };
+        });
+      }
+
+      /* ==================== STATUS KONEKSI GOOGLE SHEETS ==================== */
+      function setSheetsStatus(state, customText) {
+        const dot = document.getElementById('sheets-status-dot');
+        const text = document.getElementById('sheets-status-text');
+        const shortText = document.getElementById('sheets-status-text-short');
+        const icon = document.getElementById('sheets-reload-icon');
+        if (!dot || !text || !icon) return;
+
+        icon.classList.remove('animate-spin');
+
+        if (state === 'syncing') {
+          dot.className = 'h-2 w-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+          text.textContent = customText || 'Menyinkronkan Sheets...';
+          if (shortText) shortText.textContent = 'Sync';
+          icon.classList.add('animate-spin');
+        } else if (state === 'offline') {
+          dot.className = 'h-2 w-2 rounded-full bg-rose-500 shrink-0';
+          text.textContent = customText || 'Mode Lokal / Terputus';
+          if (shortText) shortText.textContent = 'Lokal';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-emerald-400 shrink-0';
+          text.textContent = customText || 'Terhubung Google Sheets';
+          if (shortText) shortText.textContent = 'Sheets';
+        }
+      }
+
+      /* ==================== MASTER NAMA BIAYA ==================== */
+      function populateMasterCostDeleteSelect() {
+        if (!mcDeleteSelect) return;
+        const prev = mcDeleteSelect.value;
+        mcDeleteSelect.innerHTML = '<option value="">-- Pilih master biaya --</option>';
+        masterCosts.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.label;
+          opt.textContent = m.label;
+          mcDeleteSelect.appendChild(opt);
+        });
+        if (prev && masterCosts.some(m => m.label === prev)) {
+          mcDeleteSelect.value = prev;
+        }
+      }
+
+      function ensureMasterCost(label, category, costType, basis) {
+        const clean = String(label || '').trim();
+        if (!clean) return;
+        const exists = masterCosts.some(m => m.label.toLowerCase() === clean.toLowerCase());
+        if (!exists) {
+          masterCosts.push({
+            label: clean,
+            category: category || (costType === 'variable' ? 'Variabel' : 'Biaya Tetap'),
+            costType: costType === 'variable' ? 'variable' : 'fixed',
+            basis: basis || 'manual'
+          });
+          saveJson(MASTER_COSTS_KEY, masterCosts);
+          populateMasterCostDeleteSelect();
+          const token = sessionStorage.getItem('ahd_token');
+          if (token) runGas('saveMasterCosts', token, masterCosts).catch(() => {});
+        }
+      }
+
+      toggleMasterCostBtn.addEventListener('click', () => {
+        masterCostForm.hidden = !masterCostForm.hidden;
+        if (!masterCostForm.hidden) {
+          populateMasterCostDeleteSelect();
+          document.getElementById('mc-label').focus();
+        }
+      });
+
+      closeMasterCostBtn.addEventListener('click', () => {
+        masterCostForm.hidden = true;
+      });
+
+      masterCostForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const label = document.getElementById('mc-label').value.trim();
+        const costType = document.getElementById('mc-cost-type').value;
+        const basis = document.getElementById('mc-basis').value;
+        if (!label) return;
+
+        const exists = masterCosts.some(m => m.label.toLowerCase() === label.toLowerCase());
+        if (exists) {
+          showAlert('Nama biaya "' + label + '" sudah ada di dropdown.', 'warning', 'Sudah Ada');
+          return;
+        }
+
+        masterCosts.push({
+          label,
+          category: costType === 'variable' ? 'Variabel' : 'Biaya Tetap',
+          costType,
+          basis
+        });
+        saveJson(MASTER_COSTS_KEY, masterCosts);
+        const token = sessionStorage.getItem('ahd_token');
+        if (token) runGas('saveMasterCosts', token, masterCosts).catch(() => {});
+        populateMasterCostDeleteSelect();
+        this.reset();
+        masterCostForm.hidden = true;
+        renderCostItems();
+        showAlert('"' + label + '" ditambahkan ke dropdown nama biaya.', 'success', 'Master Tersimpan');
+      });
+
+      mcDeleteBtn.addEventListener('click', async () => {
+        const targetLabel = mcDeleteSelect.value;
+        if (!targetLabel) {
+          showAlert('Pilih nama biaya yang ingin dihapus terlebih dahulu.', 'warning', 'Belum Dipilih');
+          return;
+        }
+        if (masterCosts.length <= 1) {
+          showAlert('Minimal harus ada 1 master biaya tersisa.', 'warning', 'Tidak Bisa Dihapus');
+          return;
+        }
+
+        const inUseCount = currentItems.filter(it => it.label === targetLabel).length;
+        const ok = await showConfirm({
+          title: 'Hapus Master Biaya',
+          message: inUseCount > 0
+            ? `Hapus "${targetLabel}" dari dropdown? ${inUseCount} baris HPP aktif tetap mempertahankan labelnya.`
+            : `Hapus "${targetLabel}" dari daftar dropdown Master Biaya?`,
+          confirmText: 'Hapus Master',
+          variant: 'danger'
+        });
+        if (!ok) return;
+
+        masterCosts = masterCosts.filter(m => m.label !== targetLabel);
+        saveJson(MASTER_COSTS_KEY, masterCosts);
+        const token = sessionStorage.getItem('ahd_token');
+        if (token) runGas('saveMasterCosts', token, masterCosts).catch(() => {});
+        populateMasterCostDeleteSelect();
+        renderCostItems();
+        showAlert(`"${targetLabel}" dihapus dari dropdown master.`, 'warning', 'Master Dihapus');
+      });
+
+      /* ==================== KALKULATOR BBM ==================== */
+      function getBbmState() {
+        const kmPerLiter = Math.max(0.1, Number(bbmKmPerLiterEl.value) || 10);
+        const pricePerLiter = Math.max(0, Number(bbmPricePerLiterEl.value) || 0);
+        const distanceOneWay = Math.max(0, Number(bbmDistanceKmEl.value) || 0);
+        const isPP = bbmRoundTripEl.checked;
+        const totalKm = isPP ? distanceOneWay * 2 : distanceOneWay;
+        const bufferPct = Math.max(0, Number(bbmBufferPctEl.value) || 0);
+        const roundingStep = Math.max(0, Number(bbmRoundingEl.value) || 0);
+        const vehicles = Math.max(1, Number(bbmVehicleCountEl.value) || 1);
+
+        const baseLiters = totalKm / kmPerLiter;
+        const bufferedLiters = baseLiters * (1 + bufferPct / 100);
+        const rawCostPerCar = bufferedLiters * pricePerLiter;
+        const roundedCostPerCar = roundingStep > 0
+          ? Math.ceil(rawCostPerCar / roundingStep) * roundingStep
+          : Math.round(rawCostPerCar);
+        const grandTotal = roundedCostPerCar * vehicles;
+
+        return {
+          kmPerLiter, pricePerLiter, distanceOneWay, isPP, totalKm,
+          bufferPct, roundingStep, vehicles, manualVehicles: isBbmVehicleManual,
+          baseLiters, bufferedLiters, rawCostPerCar, roundedCostPerCar, grandTotal
+        };
+      }
+
+      function syncBbmVehicleFromMain(force = false) {
+        if (!force && isBbmVehicleManual) return;
+        isBbmVehicleManual = false;
+        const mainCars = currentService === 'transport'
+          ? 1
+          : Math.max(1, Number(vehicleCountEl.value) || calcAutoVehicles(tripPaxEl.value));
+        bbmVehicleCountEl.value = String(mainCars);
+      }
+
+      function updateBbmUi() {
+        const b = getBbmState();
+        document.getElementById('bbm-total-km-label').textContent = (b.isPP ? 'Jarak PP: ' : 'Jarak 1 Arah: ') + b.totalKm + ' km';
+        document.getElementById('bbm-base-liters').textContent = formatDecimal(b.baseLiters) + ' L';
+        document.getElementById('bbm-buffer-liters').textContent = formatDecimal(b.bufferedLiters) + ' L';
+        document.getElementById('bbm-raw-cost').textContent = formatIDR(b.rawCostPerCar);
+        document.getElementById('bbm-rounded-cost').textContent = formatIDR(b.roundedCostPerCar);
+        document.getElementById('bbm-grand-total').textContent = formatIDR(b.grandTotal);
+        document.getElementById('bbm-header-badge').textContent = formatIDR(b.roundedCostPerCar) + ' × ' + b.vehicles;
+      }
+
+      function applyBbmParams(params) {
+        if (!params) return;
+        if (params.kmPerLiter != null) bbmKmPerLiterEl.value = String(params.kmPerLiter);
+        if (params.pricePerLiter != null) bbmPricePerLiterEl.value = String(params.pricePerLiter);
+        if (params.distanceOneWay != null) bbmDistanceKmEl.value = String(params.distanceOneWay);
+        if (params.bufferPct != null) bbmBufferPctEl.value = String(params.bufferPct);
+        if (params.roundingStep != null) bbmRoundingEl.value = String(params.roundingStep);
+        if (params.isPP != null) bbmRoundTripEl.checked = Boolean(params.isPP);
+        if (params.manualVehicles && params.vehicles) {
+          isBbmVehicleManual = true;
+          bbmVehicleCountEl.value = String(params.vehicles);
+        } else {
+          isBbmVehicleManual = false;
+          syncBbmVehicleFromMain(true);
+        }
+        updateBbmUi();
+      }
+
+      bbmToggleBtn.addEventListener('click', () => {
+        const isOpen = !bbmPanelBody.hidden;
+        bbmPanelBody.hidden = isOpen;
+        bbmToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        bbmChevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      [bbmKmPerLiterEl, bbmPricePerLiterEl, bbmDistanceKmEl, bbmBufferPctEl, bbmRoundingEl, bbmRoundTripEl].forEach(el => {
+        el.addEventListener('input', updateBbmUi);
+        el.addEventListener('change', updateBbmUi);
+      });
+
+      bbmVehicleCountEl.addEventListener('input', () => {
+        isBbmVehicleManual = true;
+        if ((Number(bbmVehicleCountEl.value) || 0) < 1) bbmVehicleCountEl.value = '1';
+        updateBbmUi();
+      });
+
+      document.getElementById('bbm-sync-car-btn').addEventListener('click', () => {
+        syncBbmVehicleFromMain(true);
+        updateBbmUi();
+        showAlert('Jumlah mobil BBM disinkronkan dengan Kalkulator.', 'info', 'Auto Sync');
+      });
+
+      document.getElementById('bbm-apply-btn').addEventListener('click', () => {
+        const b = getBbmState();
+        const labelText = b.isPP ? 'BBM (PP)' : 'BBM (1 Arah)';
+        const unitPrice = b.roundedCostPerCar;
+        const qty = b.vehicles;
+        const amount = unitPrice * qty;
+        const basis = b.manualVehicles ? 'manual' : 'vehicle';
+
+        ensureMasterCost(labelText, 'Transportasi', 'fixed', basis);
+        const idx = currentItems.findIndex(it => /^bbm\b/i.test(String(it.label || '').trim()));
+        if (idx !== -1) {
+          currentItems[idx].label = labelText;
+          currentItems[idx].category = 'Transportasi';
+          currentItems[idx].costType = 'fixed';
+          currentItems[idx].basis = basis;
+          currentItems[idx].manualQtyLocked = b.manualVehicles;
+          currentItems[idx].qty = qty;
+          currentItems[idx].unit = 'Mobil';
+          currentItems[idx].unitPrice = unitPrice;
+          currentItems[idx].amount = amount;
+        } else {
+          currentItems.unshift({
+            label: labelText,
+            category: 'Transportasi',
+            costType: 'fixed',
+            basis,
+            manualQtyLocked: b.manualVehicles,
+            qty,
+            unit: 'Mobil',
+            unitPrice,
+            amount
+          });
+        }
+        renderCostItems();
+        recalculate();
+        showAlert(labelText + ' diterapkan: ' + qty + ' × ' + formatIDR(unitPrice) + ' = ' + formatIDR(amount), 'success', 'BBM Diterapkan');
+      });
+
+      /* ==================== JUMLAH KENDARAAN, TL TAMBAHAN & AUTO-SINKRON QTY ==================== */
+      function calcAutoVehicles(pax) {
+        return Math.max(1, Math.ceil((Number(pax) || 1) / VEHICLE_SEATS));
+      }
+
+      function getExtraTl() {
+        return currentService === 'transport' ? 0 : Math.max(0, Number(extraTlEl.value) || 0);
+      }
+
+      function syncVehicleCount(forceAuto = false) {
+        const wrap = document.getElementById('vehicle-count-wrap');
+        if (wrap) wrap.hidden = currentService === 'transport';
+        if (currentService === 'transport') {
+          syncBbmVehicleFromMain(false);
+          updateBbmUi();
+          return;
+        }
+
+        const pax = Math.max(1, Number(tripPaxEl.value) || 1);
+        if (forceAuto || !isVehicleManual) {
+          isVehicleManual = false;
+          vehicleCountEl.value = String(calcAutoVehicles(pax));
+        }
+        const autoVal = calcAutoVehicles(pax);
+        const curVal = Math.max(1, Number(vehicleCountEl.value) || 1);
+        const extraTl = getExtraTl();
+        const totalCrew = curVal + extraTl;
+        const minR = (curVal - 1) * VEHICLE_SEATS + 1;
+        const maxR = curVal * VEHICLE_SEATS;
+        const hintEl = document.getElementById('vehicle-auto-hint');
+        if (hintEl) {
+          hintEl.textContent = isVehicleManual
+            ? `Manual (auto: ${autoVal} mobil)`
+            : `Auto (${minR}–${maxR} pax = ${curVal} mbl)`;
+        }
+        const crewHintEl = document.getElementById('crew-total-hint');
+        if (crewHintEl) {
+          crewHintEl.textContent = `Total Kru: ${totalCrew} (${curVal}+${extraTl})`;
+        }
+        syncBbmVehicleFromMain(false);
+        updateBbmUi();
+      }
+
+      function syncItemQuantities(forceAllAuto = false) {
+        const pax = Math.max(1, Number(tripPaxEl.value) || 1);
+        const cars = currentService === 'transport'
+          ? 1
+          : Math.max(1, Number(vehicleCountEl.value) || calcAutoVehicles(pax));
+        const extraTl = getExtraTl();
+        const totalCrew = cars + extraTl;
+        let changed = false;
+
+        currentItems.forEach(it => {
+          if (!it.basis || it.basis === 'manual') return;
+          if (!forceAllAuto && it.manualQtyLocked) return;
+
+          const targetQty = it.basis === 'pax' ? pax : (it.basis === 'crew' ? totalCrew : cars);
+          if (it.qty !== targetQty) {
+            it.qty = targetQty;
+            it.amount = it.qty * (Number(it.unitPrice) || 0);
+            changed = true;
+          }
+          if (forceAllAuto) it.manualQtyLocked = false;
+        });
+
+        return changed;
+      }
+
+      function basisBadge(basis) {
+        if (basis === 'pax') return { text: 'Auto Pax', cls: 'bg-sky-accent/15 text-light-primary' };
+        if (basis === 'crew') return { text: 'Auto Kru', cls: 'bg-warning-container text-on-warning-container' };
+        if (basis === 'vehicle') return { text: 'Auto Mobil', cls: 'bg-success-container text-on-success-container' };
+        return { text: 'Manual', cls: 'bg-surface-soft text-ink-muted border border-line' };
+      }
+
+      /* ==================== KODE TRIP GENERATOR ==================== */
+      function detectDestCode(name = '') {
+        const s = name.toLowerCase();
+        if (s.includes('sawarna')) return 'SWN';
+        if (s.includes('ujung genteng')) return 'UGT';
+        if (s.includes('bandung') || s.includes('ciwidey') || s.includes('lembang')) return 'BDG';
+        if (s.includes('puncak')) return 'PCK';
+        if (s.includes('papandayan')) return 'PPD';
+        if (s.includes('prau')) return 'PRU';
+        return 'GEN';
+      }
+
+      function generateTripCode(serviceKey, packageName, departureDateStr = '') {
+        const svc = SVC_CODE_MAP[serviceKey] || 'OT';
+        const dest = detectDestCode(packageName);
+        const d = departureDateStr ? new Date(departureDateStr) : new Date();
+        const yy = String(d.getFullYear()).slice(-2);
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const prefix = `AHD-${svc}-${dest}-${yy}${mm}${dd}-`;
+
+        const maxSeq = trips.reduce((max, t) => {
+          if (!String(t.id || '').startsWith(prefix)) return max;
+          const n = parseInt(String(t.id).slice(prefix.length), 10);
+          return Number.isFinite(n) ? Math.max(max, n) : max;
+        }, 0);
+
+        return prefix + String(maxSeq + 1).padStart(2, '0');
+      }
+
+      /* ==================== MODERN TOAST ==================== */
+      function showAlert(message, type = 'success', title = '') {
+        const root = document.getElementById('toast-root');
+        const map = {
+          success: { icon: 'check_circle', bg: 'bg-white border-emerald-200', iconCls: 'text-emerald-600 bg-emerald-50', bar: 'bg-emerald-500', defaultTitle: 'Berhasil' },
+          error:   { icon: 'error', bg: 'bg-white border-red-200', iconCls: 'text-red-600 bg-red-50', bar: 'bg-red-500', defaultTitle: 'Gagal' },
+          warning: { icon: 'warning', bg: 'bg-white border-amber-200', iconCls: 'text-amber-600 bg-amber-50', bar: 'bg-amber-500', defaultTitle: 'Perhatian' },
+          info:    { icon: 'info', bg: 'bg-white border-sky-200', iconCls: 'text-sky-600 bg-sky-50', bar: 'bg-sky-500', defaultTitle: 'Informasi' },
+        };
+        const cfg = map[type] || map.info;
+        const el = document.createElement('div');
+        el.className = 'toast-enter pointer-events-auto relative overflow-hidden rounded-2xl border shadow-[0_14px_35px_-10px_rgba(15,23,42,0.22)] p-3 flex items-start gap-2.5 ' + cfg.bg;
+        el.innerHTML =
+          '<div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ' + cfg.iconCls + '"><span class="material-symbols-outlined text-[18px]">' + cfg.icon + '</span></div>' +
+          '<div class="flex-1 min-w-0 pr-0.5"><p class="text-[11px] font-bold text-ink leading-tight">' + (title || cfg.defaultTitle) + '</p><p class="text-[11px] font-medium text-ink-muted mt-0.5 leading-snug">' + escapeHtml(message) + '</p></div>' +
+          '<button type="button" class="text-ink-muted hover:text-ink cursor-pointer p-0.5" aria-label="Tutup"><span class="material-symbols-outlined text-[16px]">close</span></button>' +
+          '<div class="absolute bottom-0 left-0 h-[2.5px] toast-progress ' + cfg.bar + '"></div>';
+        const remove = () => {
+          el.style.opacity = '0';
+          el.style.transform = 'translate(-50%, -12px)';
+          el.style.transition = 'all 0.2s ease';
+          setTimeout(() => el.remove(), 200);
+        };
+        el.querySelector('button').addEventListener('click', remove);
+        root.appendChild(el);
+        setTimeout(remove, 3100);
+      }
+
+      /* ==================== MODERN CONFIRM MODAL ==================== */
+      let confirmResolver = null;
+
+      function closeConfirmModal(result) {
+        const modal = document.getElementById('confirm-modal');
+        if (modal) modal.hidden = true;
+        document.removeEventListener('keydown', onConfirmKeydown);
+        if (confirmResolver) {
+          const resolve = confirmResolver;
+          confirmResolver = null;
+          resolve(Boolean(result));
+        }
+      }
+
+      function onConfirmKeydown(e) {
+        if (e.key === 'Escape') closeConfirmModal(false);
+      }
+
+      function showConfirm(opts = {}) {
+        const modal = document.getElementById('confirm-modal');
+        if (!modal) return Promise.resolve(false);
+
+        const isDanger = (opts.variant || 'danger') === 'danger';
+        document.getElementById('confirm-modal-title').textContent = opts.title || 'Konfirmasi Tindakan';
+        document.getElementById('confirm-modal-message').textContent = opts.message || 'Apakah Anda yakin ingin melanjutkan?';
+        document.getElementById('confirm-ok-label').textContent = opts.confirmText || 'Ya, Lanjutkan';
+        document.getElementById('confirm-icon').textContent = opts.icon || (isDanger ? 'delete_forever' : 'help');
+
+        const iconWrap = document.getElementById('confirm-icon-wrap');
+        iconWrap.className = isDanger
+          ? 'w-10 h-10 rounded-2xl bg-danger-container text-danger flex items-center justify-center shrink-0'
+          : 'w-10 h-10 rounded-2xl bg-warning-container text-warning flex items-center justify-center shrink-0';
+
+        const okBtn = document.getElementById('confirm-ok-btn');
+        okBtn.className = isDanger
+          ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-danger text-white text-xs font-semibold shadow-md shadow-danger/25 hover:brightness-110 active:scale-[0.98] cursor-pointer transition'
+          : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold shadow-md shadow-light-primary/25 hover:bg-light-primary-container active:scale-[0.98] cursor-pointer transition';
+
+        modal.hidden = false;
+        document.addEventListener('keydown', onConfirmKeydown);
+        document.getElementById('confirm-cancel-btn').focus();
+
+        return new Promise(resolve => {
+          confirmResolver = resolve;
+        });
+      }
+
+      document.getElementById('confirm-backdrop')?.addEventListener('click', () => closeConfirmModal(false));
+      document.getElementById('confirm-cancel-btn')?.addEventListener('click', () => closeConfirmModal(false));
+      document.getElementById('confirm-ok-btn')?.addEventListener('click', () => closeConfirmModal(true));
+
+      /* ==================== GAS HELPER ==================== */
+      const API_PROXY_URL = '/api/gas';
+      function runGas(fnName, ...args) {
+        if (window.google && google.script && google.script.run) {
+          return new Promise((resolve, reject) => {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args);
+          });
+        }
+        return fetch(API_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: fnName, args })
+        }).then(r => {
+          if (!r.ok) throw new Error('HTTP_' + r.status);
+          return r.json();
+        });
+      }
+
+      /* ==================== NAVIGATION ==================== */
+      function showAppView(name) {
+        if (name === 'login') {
+          viewLogin.hidden = false;
+          appShell.hidden = true;
+          return;
+        }
+        viewLogin.hidden = true;
+        appShell.hidden = false;
+        Object.keys(views).forEach(k => { views[k].hidden = k !== name; });
+
+        // Show compact sticky calculator bar ONLY on calculator view
+        if (mobileStickySummary) {
+          mobileStickySummary.hidden = name !== 'calculator';
+        }
+        appShell.classList.toggle('app-pad-bottom', name === 'calculator');
+        appShell.classList.toggle('app-pad-bottom-std', name !== 'calculator');
+
+        document.querySelectorAll('.dnav-btn').forEach(btn => {
+          const active = btn.dataset.view === name;
+          btn.className = active
+            ? 'dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-light-primary text-white shadow-sm cursor-pointer transition'
+            : 'dnav-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-light-primary cursor-pointer transition';
+        });
+
+        document.querySelectorAll('.mnav-btn').forEach(btn => {
+          const active = btn.dataset.view === name;
+          btn.className = active
+            ? 'mnav-btn is-active flex flex-col items-center justify-center py-1.5 rounded-xl text-light-primary bg-light-primary/10 font-semibold text-[10px] cursor-pointer transition'
+            : 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted font-medium text-[10px] cursor-pointer transition';
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (name === 'history') { updateStats(); renderHistoryTable(); }
+        if (name === 'armada') renderArmada();
+        if (name === 'paket') renderPaket();
+        if (name === 'pricelist') renderPricelist();
+      }
+
+      document.querySelectorAll('.dnav-btn, .mnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => showAppView(btn.dataset.view));
+      });
+      document.getElementById('quick-armada-btn')?.addEventListener('click', () => showAppView('armada'));
+      document.getElementById('quick-paket-btn')?.addEventListener('click', () => showAppView('paket'));
+      document.getElementById('back-to-calc-btn').addEventListener('click', () => showAppView('calculator'));
+
+      // Mobile sticky summary bar actions
+      const jumpToSummary = () => {
+        const el = document.getElementById('summary-card');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      document.getElementById('mob-jump-summary-btn')?.addEventListener('click', jumpToSummary);
+      document.getElementById('mob-quick-detail-btn')?.addEventListener('click', jumpToSummary);
+      document.getElementById('mob-quick-copy-btn')?.addEventListener('click', () => {
+        document.getElementById('copy-quote-btn')?.click();
+      });
+
+      /* ==================== LOGIN ==================== */
+      const pwInput = document.getElementById('password-input');
+      document.getElementById('toggle-password').addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        document.getElementById('toggle-password-icon').textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+      document.getElementById('forgot-link').addEventListener('click', () => {
+        showAlert('Hubungi admin PT Ahadya Group Indonesia untuk reset password.', 'info', 'Reset Password');
+      });
+
+      document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const username = document.getElementById('username-input').value.trim();
+        const password = pwInput.value;
+        const btn = document.getElementById('login-submit-btn');
+        const label = document.getElementById('login-btn-label');
+        if (!username || !password) {
+          showAlert('Username dan password wajib diisi.', 'warning', 'Data Belum Lengkap');
+          return;
+        }
+        btn.disabled = true;
+        label.textContent = 'Memverifikasi...';
+        try {
+          const res = await runGas('loginUser', username, password);
+          if (!res || !res.ok) {
+            showAlert((res && res.message) || 'Username atau password salah.', 'error', 'Login Gagal');
+            return;
+          }
+          sessionStorage.setItem('ahd_token', res.token);
+          const name = (res.user && res.user.name) || username;
+          const role = (res.user && res.user.role) || 'Operasional';
+          document.getElementById('staff-name').textContent = name;
+          document.getElementById('staff-name-mobile').textContent = name;
+          document.getElementById('staff-role').textContent = role;
+          if (document.getElementById('remember-session').checked) {
+            localStorage.setItem('ahd_staff_username', username);
+          } else {
+            localStorage.removeItem('ahd_staff_username');
+          }
+          showAlert('Selamat datang, ' + name + '!', 'success', 'Login Berhasil');
+          await syncFromSheet();
+          showAppView('calculator');
+        } catch (err) {
+          if (err && err.message === 'LOCAL_PREVIEW') {
+            setSheetsStatus('offline', 'Mode Lokal / Terputus');
+            showAlert('Mode pratinjau lokal aktif.', 'info', 'Info');
+            showAppView('calculator');
+          } else {
+            setSheetsStatus('offline', 'Gagal Terhubung Sheets');
+            showAlert('Gagal terhubung ke server Apps Script.', 'error', 'Koneksi Error');
+          }
+        } finally {
+          btn.disabled = false;
+          label.textContent = 'Masuk ke AHD Costing';
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem('ahd_token');
+        setSheetsStatus('offline', 'Mode Lokal / Terputus');
+        pwInput.value = '';
+        showAppView('login');
+        showAlert('Anda telah keluar dari sesi kerja.', 'info', 'Logout Berhasil');
+      });
+
+      async function syncFromSheet() {
+        const token = sessionStorage.getItem('ahd_token');
+        if (!token) {
+          setSheetsStatus('offline', 'Mode Lokal / Terputus');
+          return false;
+        }
+
+        setSheetsStatus('syncing', 'Menyinkronkan Sheets...');
+        try {
+          const [tRes, aRes, pRes, mcRes] = await Promise.all([
+            runGas('listTrips', token).catch(() => null),
+            runGas('listArmada', token).catch(() => null),
+            runGas('listPackages', token).catch(() => null),
+            runGas('listMasterCosts', token).catch(() => null)
+          ]);
+
+          const anyOk = (tRes && tRes.ok) || (aRes && aRes.ok) || (pRes && pRes.ok) || (mcRes && mcRes.ok);
+          if (!anyOk) {
+            setSheetsStatus('offline', 'Gagal Terhubung Sheets');
+            return false;
+          }
+
+          if (tRes && tRes.ok) {
+            trips = tRes.trips || [];
+            saveJson(STORAGE_KEY, trips);
+            updateStats();
+            renderHistoryTable();
+          }
+          if (aRes && aRes.ok && Array.isArray(aRes.armada) && aRes.armada.length) {
+            armadaList = aRes.armada;
+            saveJson(ARMADA_KEY, armadaList);
+            populateArmadaSelect();
+          }
+          if (pRes && pRes.ok && Array.isArray(pRes.packages) && pRes.packages.length) {
+            packages = pRes.packages;
+            saveJson(PACKAGES_KEY, packages);
+            loadService(currentService);
+          }
+          if (mcRes && mcRes.ok && Array.isArray(mcRes.masterCosts) && mcRes.masterCosts.length) {
+            masterCosts = mcRes.masterCosts;
+            saveJson(MASTER_COSTS_KEY, masterCosts);
+            populateMasterCostDeleteSelect();
+            renderCostItems();
+          }
+
+          setSheetsStatus('connected', 'Terhubung Google Sheets');
+          return true;
+        } catch (_) {
+          setSheetsStatus('offline', 'Gagal Terhubung Sheets');
+          return false;
+        }
+      }
+
+      async function reloadSheetsData() {
+        const btn = document.getElementById('sheets-reload-btn');
+        const token = sessionStorage.getItem('ahd_token');
+
+        if (!token) {
+          setSheetsStatus('offline', 'Mode Lokal (Belum Login GAS)');
+          showAlert('Menampilkan cache lokal. Login via /exec untuk sinkron Google Sheets.', 'info', 'Status Sheets');
+          return;
+        }
+
+        if (btn) btn.disabled = true;
+        const ok = await syncFromSheet();
+        if (ok) {
+          showAlert('Data Trip, Armada, Paket & Master Biaya berhasil dimuat ulang.', 'success', 'Sheets Tersinkron');
+        } else {
+          showAlert('Gagal memuat ulang data dari Google Sheets.', 'error', 'Koneksi Error');
+        }
+        if (btn) btn.disabled = false;
+      }
+
+      document.getElementById('sheets-reload-btn')?.addEventListener('click', reloadSheetsData);
+
+      /* ==================== ARMADA ==================== */
+      function generateArmadaCode() {
+        const maxNum = armadaList.reduce((max, a) => {
+          const m = String(a.id || '').match(/^AT-(\d+)$/i);
+          return m ? Math.max(max, parseInt(m[1], 10)) : max;
+        }, 0);
+        return 'AT-' + String(maxNum + 1).padStart(2, '0');
+      }
+
+      function statusArmadaBadge(status) {
+        if (status === 'Aktif') return 'bg-success-container text-on-success-container';
+        if (status === 'Perawatan') return 'bg-warning-container text-on-warning-container';
+        return 'bg-danger-container text-on-danger-container';
+      }
+
+      function populateArmadaSelect() {
+        armadaSelectEl.innerHTML = '<option value="">-- Pilih unit untuk isi cepat --</option>';
+        armadaList.filter(a => a.status === 'Aktif').forEach(a => {
+          const opt = document.createElement('option');
+          opt.value = a.id;
+          opt.textContent = a.id + ' · ' + a.name + ' (' + a.seat + ' pax · ' + formatIDR(a.rate24) + '/24j)';
+          armadaSelectEl.appendChild(opt);
+        });
+      }
+
+      function renderArmada() {
+        const grid = document.getElementById('armada-grid');
+        grid.innerHTML = '';
+        armadaList.forEach(a => {
+          const card = document.createElement('article');
+          card.className = 'bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2.5';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="px-1.5 py-0.5 rounded-md bg-light-primary/10 text-[10px] font-bold text-light-primary">' + escapeHtml(a.id) + '</span>' +
+                  '<span class="text-[10px] font-semibold text-ink-muted uppercase truncate">' + escapeHtml(a.plat || '-') + '</span>' +
+                '</div>' +
+                '<h3 class="text-[13px] sm:text-sm font-bold text-ink mt-1 truncate">' + escapeHtml(a.name) + '</h3>' +
+              '</div>' +
+              '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' + statusArmadaBadge(a.status) + '">' + escapeHtml(a.status) + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-soft border border-line/80 p-2 text-center">' +
+              '<div><p class="text-[9px] font-medium text-ink-muted">Seat</p><p class="text-[11px] font-bold text-ink tabular-nums">' + a.seat + ' Pax</p></div>' +
+              '<div class="border-x border-line/80"><p class="text-[9px] font-medium text-ink-muted">24 Jam</p><p class="text-[11px] font-bold text-light-primary tabular-nums">' + formatIDR(a.rate24 || 0) + '</p></div>' +
+              '<div><p class="text-[9px] font-medium text-ink-muted">12 Jam</p><p class="text-[11px] font-bold text-ink tabular-nums">' + formatIDR(a.rate12 || 0) + '</p></div>' +
+            '</div>' +
+            '<div class="flex gap-1.5">' +
+              '<button type="button" data-use-armada="' + escapeHtml(a.id) + '" class="flex-1 bg-light-primary text-white px-3 py-2 rounded-xl text-[11px] font-semibold cursor-pointer hover:bg-light-primary-container active:scale-[0.98] transition">Pakai</button>' +
+              '<button type="button" data-edit-armada="' + escapeHtml(a.id) + '" class="px-3 py-2 rounded-xl border border-line text-light-primary text-[11px] font-semibold cursor-pointer hover:bg-surface-soft">Edit</button>' +
+              '<button type="button" data-delete-armada="' + escapeHtml(a.id) + '" class="px-2.5 py-2 rounded-xl border border-danger/30 text-danger text-[11px] font-semibold cursor-pointer hover:bg-danger-container/40" aria-label="Hapus"><span class="material-symbols-outlined text-[16px]">delete</span></button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+        populateArmadaSelect();
+      }
+
+      document.getElementById('add-armada-toggle').addEventListener('click', () => {
+        const f = document.getElementById('armada-form');
+        document.getElementById('arm-edit-id').value = '';
+        f.reset();
+        document.getElementById('arm-submit-btn').textContent = 'Simpan Armada';
+        f.hidden = !f.hidden;
+      });
+
+      document.getElementById('cancel-armada-btn').addEventListener('click', () => {
+        const f = document.getElementById('armada-form');
+        f.reset();
+        document.getElementById('arm-edit-id').value = '';
+        f.hidden = true;
+      });
+
+      document.getElementById('armada-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('arm-edit-id').value;
+        const payload = {
+          name: document.getElementById('arm-name').value.trim(),
+          seat: Number(document.getElementById('arm-seat').value) || 7,
+          rate24: Number(document.getElementById('arm-rate24').value) || 0,
+          rate12: Number(document.getElementById('arm-rate12').value) || 0,
+          plat: document.getElementById('arm-plat').value.trim().toUpperCase(),
+          status: document.getElementById('arm-status').value
+        };
+
+        let record;
+        if (editId) {
+          const idx = armadaList.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            record = { id: editId, ...payload };
+            armadaList[idx] = record;
+            showAlert('Armada ' + editId + ' berhasil diperbarui.', 'success', 'Diperbarui');
+          }
+        } else {
+          record = { id: generateArmadaCode(), ...payload };
+          armadaList.push(record);
+          showAlert('Armada ' + record.id + ' ditambahkan.', 'success', 'Tersimpan');
+        }
+
+        saveJson(ARMADA_KEY, armadaList);
+        const token = sessionStorage.getItem('ahd_token');
+        if (token && record) runGas('saveArmada', token, record).catch(() => {});
+
+        this.reset();
+        document.getElementById('arm-edit-id').value = '';
+        this.hidden = true;
+        renderArmada();
+      });
+
+      document.getElementById('armada-grid').addEventListener('click', async function (e) {
+        const useBtn = e.target.closest('[data-use-armada]');
+        if (useBtn) {
+          const a = armadaList.find(x => x.id === useBtn.dataset.useArmada);
+          if (a) {
+            applyArmadaToCalculator(a);
+            showAppView('calculator');
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-armada]');
+        if (editBtn) {
+          const a = armadaList.find(x => x.id === editBtn.dataset.editArmada);
+          if (!a) return;
+          document.getElementById('arm-edit-id').value = a.id;
+          document.getElementById('arm-name').value = a.name;
+          document.getElementById('arm-seat').value = a.seat;
+          document.getElementById('arm-rate24').value = a.rate24 || 0;
+          document.getElementById('arm-rate12').value = a.rate12 || 0;
+          document.getElementById('arm-plat').value = a.plat || '';
+          document.getElementById('arm-status').value = a.status;
+          document.getElementById('arm-submit-btn').textContent = 'Simpan Perubahan (' + a.id + ')';
+          const f = document.getElementById('armada-form');
+          f.hidden = false;
+          f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-armada]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteArmada;
+          const a = armadaList.find(x => x.id === id);
+          const ok = await showConfirm({
+            title: 'Hapus Armada',
+            message: 'Armada ' + id + (a ? ' (' + a.name + ')' : '') + ' akan dihapus dari daftar master.',
+            confirmText: 'Hapus Armada',
+            variant: 'danger'
+          });
+          if (!ok) return;
+          armadaList = armadaList.filter(x => x.id !== id);
+          saveJson(ARMADA_KEY, armadaList);
+          const token = sessionStorage.getItem('ahd_token');
+          if (token) runGas('deleteArmada', token, id).catch(() => {});
+          renderArmada();
+          showAlert('Armada ' + id + ' telah dihapus.', 'warning', 'Terhapus');
+        }
+      });
+
+      function applyArmadaToCalculator(a) {
+        const days = Math.max(1, Number(tripDaysEl.value) || 1);
+        const cars = computeTotals().cars;
+        const unitPrice = Number(a.rate24) || 0;
+        const qty = cars * days;
+        const transportCost = unitPrice * qty;
+        const labelText = a.id + ' ' + a.name + ' (' + cars + ' unit × ' + days + ' hr)';
+        ensureMasterCost(labelText, 'Transportasi', 'fixed', 'manual');
+        const idx = currentItems.findIndex(it => (it.category || '').toLowerCase() === 'transportasi' && it.costType === 'fixed' && !/^bbm\b/i.test(String(it.label || '').trim()));
+        if (idx !== -1) {
+          currentItems[idx].label = labelText;
+          currentItems[idx].costType = 'fixed';
+          currentItems[idx].basis = 'manual';
+          currentItems[idx].qty = qty;
+          currentItems[idx].unit = 'Unit/Hr';
+          currentItems[idx].unitPrice = unitPrice;
+          currentItems[idx].amount = transportCost;
+        } else {
+          currentItems.unshift({
+            label: labelText,
+            category: 'Transportasi',
+            costType: 'fixed',
+            basis: 'manual',
+            qty,
+            unit: 'Unit/Hr',
+            unitPrice,
+            amount: transportCost
+          });
+        }
+        renderCostItems();
+        recalculate();
+        showAlert('Armada ' + a.id + ' diterapkan (' + cars + ' unit × ' + days + ' hr).', 'success', 'Armada Dipilih');
+      }
+
+      armadaSelectEl.addEventListener('change', function () {
+        if (!this.value) return;
+        const a = armadaList.find(x => x.id === this.value);
+        if (a) applyArmadaToCalculator(a);
+        this.value = '';
+      });
+
+      /* ==================== DAFTAR PAKET ==================== */
+      function calcPackageHpp(p) {
+        const items = normalizeItems(p.items || []);
+        return items.reduce((s, it) => s + (Number(it.amount) || 0), 0);
+      }
+
+      function renderPaket() {
+        const grid = document.getElementById('paket-grid');
+        grid.innerHTML = '';
+        const list = packages.filter(p => activePaketFilter === 'all' || p.serviceKey === activePaketFilter);
+        list.forEach(p => {
+          const hpp = calcPackageHpp(p);
+          const sell = Math.max(0, hpp + (hpp * (p.margin || 0) / 100) - (Number(p.discount) || 0));
+          const perPax = sell / Math.max(1, p.pax);
+          const card = document.createElement('article');
+          card.className = 'bg-surface rounded-2xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-3 sm:p-4 flex flex-col gap-2.5';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0"><span class="text-[10px] font-semibold text-light-primary">' + escapeHtml(p.serviceLabel) + '</span><h3 class="text-[13px] sm:text-sm font-bold text-ink leading-snug">' + escapeHtml(p.name) + '</h3></div>' +
+              '<span class="px-2 py-0.5 rounded-full bg-light-primary/10 text-light-primary text-[10px] font-bold tabular-nums shrink-0">' + p.pax + ' pax</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-1.5 rounded-xl bg-surface-soft border border-line/80 p-2 text-center">' +
+              '<div><p class="text-[9px] font-medium text-ink-muted">Durasi</p><p class="text-[11px] font-bold text-ink tabular-nums">' + p.days + ' Hr</p></div>' +
+              '<div class="border-x border-line/80"><p class="text-[9px] font-medium text-ink-muted">Est. HPP</p><p class="text-[10px] sm:text-[11px] font-bold text-ink tabular-nums">' + formatIDR(hpp) + '</p></div>' +
+              '<div><p class="text-[9px] font-medium text-ink-muted">Jual / Pax</p><p class="text-[10px] sm:text-[11px] font-extrabold text-light-primary tabular-nums">' + formatIDR(perPax) + '</p></div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-load-pkg="' + escapeHtml(p.id) + '" class="flex-1 bg-light-primary text-white px-3 py-2 rounded-xl text-[11px] font-semibold cursor-pointer hover:bg-light-primary-container active:scale-[0.98] transition">Muat ke Kalkulator</button>' +
+              '<button type="button" data-edit-pkg="' + escapeHtml(p.id) + '" title="Edit Paket" aria-label="Edit Paket" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-line text-light-primary hover:bg-surface-soft cursor-pointer transition">' +
+                '<span class="material-symbols-outlined text-[16px]">edit</span>' +
+              '</button>' +
+              '<button type="button" data-delete-pkg="' + escapeHtml(p.id) + '" title="Hapus Paket" aria-label="Hapus Paket" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-danger/30 text-danger hover:bg-danger-container/50 cursor-pointer transition">' +
+                '<span class="material-symbols-outlined text-[16px]">delete</span>' +
+              '</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      const togglePaketForm = () => {
+        const f = document.getElementById('paket-form');
+        document.getElementById('pkg-edit-id').value = '';
+        f.reset();
+        document.getElementById('pkg-submit-btn').textContent = 'Simpan Paket';
+        f.hidden = !f.hidden;
+      };
+      document.getElementById('add-paket-toggle')?.addEventListener('click', togglePaketForm);
+      document.getElementById('add-paket-toggle-desktop')?.addEventListener('click', togglePaketForm);
+
+      document.getElementById('cancel-paket-btn').addEventListener('click', () => {
+        const f = document.getElementById('paket-form');
+        f.reset();
+        document.getElementById('pkg-edit-id').value = '';
+        f.hidden = true;
+      });
+
+      document.getElementById('paket-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('pkg-edit-id').value;
+        const serviceKey = document.getElementById('pkg-service').value;
+        const meta = PRESET_META[serviceKey];
+        const payload = {
+          serviceKey,
+          serviceLabel: meta.serviceLabel,
+          name: document.getElementById('pkg-name').value.trim(),
+          pax: Math.max(1, Number(document.getElementById('pkg-pax').value) || 1),
+          days: Math.max(1, Number(document.getElementById('pkg-days').value) || 1),
+          margin: Math.max(0, Number(document.getElementById('pkg-margin').value) || 0),
+          discount: Math.max(0, Number(document.getElementById('pkg-discount').value) || 0),
+          capacity: 7
+        };
+
+        let record;
+        if (editId) {
+          const idx = packages.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            record = { ...packages[idx], ...payload };
+            packages[idx] = record;
+            showAlert('Paket "' + payload.name + '" diperbarui.', 'success', 'Diperbarui');
+          }
+        } else {
+          const newId = 'PKT-' + (SVC_CODE_MAP[serviceKey] || 'OT') + '-' + Date.now().toString().slice(-4);
+          record = { id: newId, ...payload, items: [] };
+          packages.push(record);
+          showAlert('Paket "' + payload.name + '" ditambahkan.', 'success', 'Tersimpan');
+        }
+
+        saveJson(PACKAGES_KEY, packages);
+        const token = sessionStorage.getItem('ahd_token');
+        if (token && record) runGas('savePackage', token, record).catch(() => {});
+
+        this.reset();
+        document.getElementById('pkg-edit-id').value = '';
+        this.hidden = true;
+        renderPaket();
+      });
+
+      document.querySelectorAll('.paket-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          activePaketFilter = btn.dataset.pfilter;
+          document.querySelectorAll('.paket-filter-btn').forEach(b => {
+            b.className = b.dataset.pfilter === activePaketFilter
+              ? 'paket-filter-btn px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap'
+              : 'paket-filter-btn px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[11px] font-semibold cursor-pointer whitespace-nowrap';
+          });
+          renderPaket();
+        });
+      });
+
+      document.getElementById('paket-grid').addEventListener('click', async function (e) {
+        const loadBtn = e.target.closest('[data-load-pkg]');
+        if (loadBtn) {
+          const p = packages.find(x => x.id === loadBtn.dataset.loadPkg);
+          if (p) {
+            loadService(p.serviceKey, p);
+            showAppView('calculator');
+            showAlert('Paket "' + p.name + '" dimuat ke kalkulator.', 'success', 'Paket Dimuat');
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-pkg]');
+        if (editBtn) {
+          const p = packages.find(x => x.id === editBtn.dataset.editPkg);
+          if (!p) return;
+          document.getElementById('pkg-edit-id').value = p.id;
+          document.getElementById('pkg-name').value = p.name;
+          document.getElementById('pkg-service').value = p.serviceKey;
+          document.getElementById('pkg-pax').value = p.pax;
+          document.getElementById('pkg-days').value = p.days;
+          document.getElementById('pkg-margin').value = p.margin;
+          document.getElementById('pkg-discount').value = Number(p.discount) || 0;
+          document.getElementById('pkg-submit-btn').textContent = 'Simpan Perubahan';
+          const f = document.getElementById('paket-form');
+          f.hidden = false;
+          f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-pkg]');
+        if (delBtn) {
+          const id = delBtn.dataset.deletePkg;
+          const p = packages.find(x => x.id === id);
+          if (!p) return;
+          const ok = await showConfirm({
+            title: 'Hapus Paket',
+            message: 'Hapus paket "' + p.name + '" dari katalog?',
+            confirmText: 'Hapus Paket',
+            variant: 'danger'
+          });
+          if (!ok) return;
+          packages = packages.filter(x => x.id !== id);
+          saveJson(PACKAGES_KEY, packages);
+          const token = sessionStorage.getItem('ahd_token');
+          if (token) runGas('deletePackage', token, id).catch(() => {});
+          renderPaket();
+          showAlert('Paket "' + p.name + '" telah dihapus.', 'warning', 'Terhapus');
+        }
+      });
+
+      /* ==================== PRICELIST ==================== */
+      function getPricelistRows() {
+        const pkgRows = packages.map(p => {
+          const hpp = calcPackageHpp(p);
+          const sell = Math.max(0, hpp + (hpp * (p.margin || 0) / 100) - (Number(p.discount) || 0));
+          const isTransport = p.serviceKey === 'transport';
+          return {
+            code: SVC_CODE_MAP[p.serviceKey] || 'OT',
+            serviceKey: p.serviceKey,
+            category: p.serviceLabel,
+            name: p.name,
+            capacity: isTransport ? ((p.capacity || 7) + ' seat/unit') : (p.pax + ' pax · ' + p.days + ' hr'),
+            priceLabel: isTransport ? formatIDR(sell) + ' / unit' : formatIDR(sell / Math.max(1, p.pax)) + ' / pax',
+            pkgId: p.id
+          };
+        });
+
+        const armadaRows = armadaList
+          .filter(a => a.status === 'Aktif')
+          .map(a => ({
+            code: 'JT',
+            serviceKey: 'transport',
+            category: 'Tarif Armada',
+            name: a.id + ' · ' + a.name + ' (' + (a.plat || '-') + ')',
+            capacity: a.seat + ' seat (24j / 12j)',
+            priceLabel: formatIDR(a.rate24 || 0) + ' / ' + formatIDR(a.rate12 || 0),
+            armadaId: a.id
+          }));
+
+        return [...pkgRows, ...armadaRows];
+      }
+
+      function renderPricelist() {
+        const tbody = document.getElementById('pricelist-tbody');
+        const mobileList = document.getElementById('pricelist-mobile-list');
+        if (!tbody) return;
+        const rows = getPricelistRows().filter(r => activePricelistFilter === 'all' || r.serviceKey === activePricelistFilter);
+        tbody.innerHTML = '';
+        if (mobileList) mobileList.innerHTML = '';
+
+        rows.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-soft transition';
+          tr.innerHTML =
+            '<td class="px-4 py-3 text-xs font-bold text-light-primary whitespace-nowrap">' + escapeHtml(r.code) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-medium text-ink-muted whitespace-nowrap">' + escapeHtml(r.category) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-bold text-ink">' + escapeHtml(r.name) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-medium text-ink-muted tabular-nums text-right whitespace-nowrap">' + escapeHtml(r.capacity) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-extrabold text-light-primary tabular-nums text-right whitespace-nowrap">' + escapeHtml(r.priceLabel) + '</td>' +
+            '<td class="px-4 py-3 text-right whitespace-nowrap">' +
+              (r.pkgId
+                ? '<button type="button" data-pl-pkg="' + escapeHtml(r.pkgId) + '" class="px-3 py-1.5 rounded-lg bg-light-primary text-white text-[11px] font-semibold cursor-pointer hover:bg-light-primary-container">Hitung</button>'
+                : '<button type="button" data-pl-arm="' + escapeHtml(r.armadaId) + '" class="px-3 py-1.5 rounded-lg border border-line text-light-primary text-[11px] font-semibold cursor-pointer hover:bg-surface-soft">Pakai</button>') +
+            '</td>';
+          tbody.appendChild(tr);
+
+          if (mobileList) {
+            const card = document.createElement('article');
+            card.className = 'bg-surface rounded-xl border border-line shadow-[0_1px_2px_rgba(15,23,42,0.05)] p-2.5 flex items-center justify-between gap-2.5';
+            card.innerHTML =
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="px-1.5 py-0.5 rounded bg-light-primary/10 text-light-primary text-[9px] font-bold">' + escapeHtml(r.code) + '</span>' +
+                  '<span class="text-[10px] font-medium text-ink-muted truncate">' + escapeHtml(r.category) + ' · ' + escapeHtml(r.capacity) + '</span>' +
+                '</div>' +
+                '<h3 class="text-[12px] font-bold text-ink mt-0.5 leading-snug truncate">' + escapeHtml(r.name) + '</h3>' +
+                '<p class="text-[12px] font-extrabold text-light-primary tabular-nums mt-0.5">' + escapeHtml(r.priceLabel) + '</p>' +
+              '</div>' +
+              (r.pkgId
+                ? '<button type="button" data-pl-pkg="' + escapeHtml(r.pkgId) + '" class="px-3 py-2 rounded-xl bg-light-primary text-white text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 transition">Hitung</button>'
+                : '<button type="button" data-pl-arm="' + escapeHtml(r.armadaId) + '" class="px-3 py-2 rounded-xl border border-line bg-surface-soft text-light-primary text-[11px] font-semibold cursor-pointer shrink-0 active:scale-95 transition">Pakai</button>');
+            mobileList.appendChild(card);
+          }
+        });
+      }
+
+      document.querySelectorAll('.pl-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          activePricelistFilter = btn.dataset.plfilter;
+          document.querySelectorAll('.pl-filter-btn').forEach(b => {
+            b.className = b.dataset.plfilter === activePricelistFilter
+              ? 'pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap'
+              : 'pl-filter-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface text-ink-muted border border-line text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap';
+          });
+          renderPricelist();
+        });
+      });
+
+      const handlePricelistClick = function (e) {
+        const pkgBtn = e.target.closest('[data-pl-pkg]');
+        if (pkgBtn) {
+          const p = packages.find(x => x.id === pkgBtn.dataset.plPkg);
+          if (p) {
+            loadService(p.serviceKey, p);
+            showAppView('calculator');
+            showAlert('Paket "' + p.name + '" dimuat ke kalkulator.', 'success', 'Paket Dimuat');
+          }
+          return;
+        }
+        const armBtn = e.target.closest('[data-pl-arm]');
+        if (armBtn) {
+          const a = armadaList.find(x => x.id === armBtn.dataset.plArm);
+          if (a) {
+            applyArmadaToCalculator(a);
+            showAppView('calculator');
+          }
+        }
+      };
+      document.getElementById('pricelist-tbody').addEventListener('click', handlePricelistClick);
+      document.getElementById('pricelist-mobile-list')?.addEventListener('click', handlePricelistClick);
+
+      document.getElementById('copy-all-pricelist-btn').addEventListener('click', function () {
+        const rows = getPricelistRows().filter(r => activePricelistFilter === 'all' || r.serviceKey === activePricelistFilter);
+        const text =
+          '*PRICELIST PT AHADYA GROUP INDONESIA*\n' +
+          rows.map(r => `• [${r.code}] ${r.name} (${r.capacity}) — *${r.priceLabel}*`).join('\n');
+        navigator.clipboard?.writeText(text).catch(() => {});
+        showAlert('Pricelist siap ditempel ke WhatsApp.', 'success', 'Disalin!');
+      });
+
+      /* ==================== CALCULATOR ==================== */
+      function renderFacilities() {
+        document.getElementById('facility-include-list').innerHTML = PRIVATE_FACILITIES.include.map(x => '<li>' + escapeHtml(x) + '</li>').join('');
+        document.getElementById('facility-exclude-list').innerHTML = PRIVATE_FACILITIES.exclude.map(x => '<li>' + escapeHtml(x) + '</li>').join('');
+      }
+
+      function buildCostOptionsHtml(selectedLabel) {
+        const names = masterCosts.map(m => m.label);
+        let html = names.map(label => {
+          const sel = label === selectedLabel ? ' selected' : '';
+          return '<option value="' + escapeHtml(label) + '"' + sel + '>' + escapeHtml(label) + '</option>';
+        }).join('');
+        if (selectedLabel && !names.includes(selectedLabel)) {
+          html = '<option value="' + escapeHtml(selectedLabel) + '" selected>' + escapeHtml(selectedLabel) + '</option>' + html;
+        }
+        return html;
+      }
+
+      function renderCostItems() {
+        containerEl.innerHTML = '';
+        const countPill = document.getElementById('cost-count-pill');
+        if (countPill) countPill.textContent = currentItems.length + ' baris';
+
+        const fixedItems = currentItems.map((it, idx) => ({ it, idx })).filter(x => x.it.costType === 'fixed');
+        const varItems = currentItems.map((it, idx) => ({ it, idx })).filter(x => x.it.costType === 'variable');
+        const fixedTotal = fixedItems.reduce((s, x) => s + (Number(x.it.amount) || 0), 0);
+        const varTotal = varItems.reduce((s, x) => s + (Number(x.it.amount) || 0), 0);
+
+        const buildGroup = (title, badgeCls, entries, subtotal) => {
+          const section = document.createElement('div');
+          section.className = 'rounded-xl border border-line bg-surface-soft/80 p-2 flex flex-col gap-1.5';
+          section.innerHTML =
+            '<div class="flex items-center justify-between px-1">' +
+              '<span class="text-[10px] font-bold uppercase tracking-wide ' + badgeCls + '">' + title + ' (' + entries.length + ')</span>' +
+              '<span class="text-[11px] font-extrabold text-light-primary tabular-nums">' + formatIDR(subtotal) + '</span>' +
+            '</div>';
+
+          if (!entries.length) {
+            const empty = document.createElement('p');
+            empty.className = 'text-[10px] text-ink-muted italic px-1 py-1';
+            empty.textContent = 'Belum ada item.';
+            section.appendChild(empty);
+          }
+
+          entries.forEach(({ it, idx }) => {
+            const badge = basisBadge(it.basis);
+            const row = document.createElement('div');
+            row.className = 'cost-row bg-surface p-2 rounded-xl border border-line/90 flex flex-col gap-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]';
+            row.innerHTML =
+              /* Row 1: Item dropdown + delete */
+              '<div class="flex items-center gap-1.5">' +
+                '<select data-idx="' + idx + '" data-field="label" title="Pilih Nama Biaya" class="cost-input flex-1 min-w-0 rounded-lg border border-line bg-surface-soft px-2 py-1 text-[11px] font-semibold text-ink focus:bg-surface focus:border-light-primary truncate">' +
+                  buildCostOptionsHtml(it.label) +
+                '</select>' +
+                '<button type="button" data-remove="' + idx + '" title="Hapus baris" class="remove-cost-btn inline-flex items-center justify-center w-7 h-7 rounded-lg text-ink-muted hover:bg-danger-container hover:text-on-danger-container active:scale-90 cursor-pointer shrink-0 transition">' +
+                  '<span class="material-symbols-outlined text-[16px]">delete</span>' +
+                '</button>' +
+              '</div>' +
+              /* Row 2: Compact 12-col inline controls */
+              '<div class="grid grid-cols-12 gap-1 items-center">' +
+                '<div class="col-span-3">' +
+                  '<select data-idx="' + idx + '" data-field="basis" title="Basis Qty" class="cost-input w-full rounded-lg border border-line bg-surface-soft px-1 py-1 text-[10px] font-semibold focus:border-light-primary">' +
+                    '<option value="pax"' + (it.basis === 'pax' ? ' selected' : '') + '>Pax</option>' +
+                    '<option value="crew"' + (it.basis === 'crew' ? ' selected' : '') + '>Kru</option>' +
+                    '<option value="vehicle"' + (it.basis === 'vehicle' ? ' selected' : '') + '>Mobil</option>' +
+                    '<option value="manual"' + (it.basis === 'manual' ? ' selected' : '') + '>Manual</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="col-span-3">' +
+                  '<select data-idx="' + idx + '" data-field="costType" title="Tipe BEP" class="cost-input w-full rounded-lg border border-line bg-surface-soft px-1 py-1 text-[10px] font-semibold focus:border-light-primary">' +
+                    '<option value="fixed"' + (it.costType === 'fixed' ? ' selected' : '') + '>Tetap</option>' +
+                    '<option value="variable"' + (it.costType === 'variable' ? ' selected' : '') + '>Variabel</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="col-span-2">' +
+                  '<input type="number" min="1" data-idx="' + idx + '" data-field="qty" value="' + it.qty + '" title="Qty" aria-label="Qty" class="cost-input w-full rounded-lg border border-line bg-surface-soft px-1 py-1 text-[11px] font-bold tabular-nums text-center focus:bg-surface focus:border-light-primary">' +
+                '</div>' +
+                '<div class="col-span-4">' +
+                  '<input type="number" min="0" step="5000" data-idx="' + idx + '" data-field="unitPrice" value="' + it.unitPrice + '" title="Harga Satuan" aria-label="Harga Satuan" class="cost-input w-full rounded-lg border border-line bg-surface-soft px-1.5 py-1 text-[11px] font-semibold tabular-nums text-right focus:bg-surface focus:border-light-primary">' +
+                '</div>' +
+              '</div>' +
+              /* Row 3: Slim summary strip */
+              '<div class="flex items-center justify-between gap-2 px-0.5 leading-none">' +
+                '<div class="flex items-center gap-1 min-w-0">' +
+                  '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ' + badge.cls + '">' + badge.text + '</span>' +
+                  '<span data-role="item-calc" class="text-[10px] font-medium text-ink-muted tabular-nums truncate">' + it.qty + ' × ' + formatIDR(it.unitPrice) + '</span>' +
+                '</div>' +
+                '<span data-role="item-amount" class="text-[11px] font-extrabold text-light-primary tabular-nums shrink-0">' + formatIDR(it.amount) + '</span>' +
+              '</div>';
+            section.appendChild(row);
+          });
+
+          containerEl.appendChild(section);
+        };
+
+        buildGroup('Biaya Tetap', 'text-light-primary', fixedItems, fixedTotal);
+        buildGroup('Biaya Variabel / Orang', 'text-sky-accent', varItems, varTotal);
+      }
+
+      function computeTotals() {
+        const pax = Math.max(1, Number(tripPaxEl.value) || 1);
+        const days = Math.max(1, Number(tripDaysEl.value) || 1);
+        const marginPct = Math.max(0, Number(tripMarginEl.value) || 0);
+        const discount = Math.max(0, Number(tripDiscountEl.value) || 0);
+        const cars = currentService === 'transport'
+          ? 1
+          : Math.max(1, Number(vehicleCountEl.value) || calcAutoVehicles(pax));
+        const extraTl = getExtraTl();
+        const crewCount = cars + extraTl;
+
+        const fixedCost = currentItems
+          .filter(it => it.costType === 'fixed')
+          .reduce((s, it) => s + (Number(it.amount) || 0), 0);
+        const varTotalCost = currentItems
+          .filter(it => it.costType === 'variable')
+          .reduce((s, it) => s + (Number(it.amount) || 0), 0);
+        const varUnitCost = varTotalCost / pax;
+
+        const totalHpp = fixedCost + varTotalCost;
+        const grossProfit = totalHpp * (marginPct / 100);
+        const totalSelling = Math.max(0, totalHpp + grossProfit - discount);
+        const netProfit = totalSelling - totalHpp;
+        return {
+          pax, days, marginPct, discount, cars, extraTl, crewCount,
+          fixedCost, varUnitCost, varTotalCost,
+          totalHpp, grossProfit, netProfit,
+          totalSelling, perPax: totalSelling / pax, hppPerPax: totalHpp / pax
+        };
+      }
+
+      function renderDetailBreakdown(t) {
+        document.getElementById('detail-item-count').textContent = currentItems.length + ' item';
+        document.getElementById('detail-total-hpp').textContent = formatIDR(t.totalHpp);
+        document.getElementById('detail-total-per-pax').textContent = formatIDR(t.hppPerPax);
+
+        const catMap = {};
+        currentItems.forEach(it => {
+          const cat = it.category || (it.costType === 'variable' ? 'Variabel' : 'Biaya Tetap');
+          catMap[cat] = (catMap[cat] || 0) + (Number(it.amount) || 0);
+        });
+        const catContainer = document.getElementById('category-breakdown');
+        catContainer.innerHTML = '';
+        Object.keys(catMap).forEach(cat => {
+          const amt = catMap[cat];
+          const pct = t.totalHpp > 0 ? Math.round((amt / t.totalHpp) * 100) : 0;
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-line bg-surface-soft p-2 flex flex-col gap-1';
+          card.innerHTML =
+            '<div class="flex justify-between gap-1 text-[10px] sm:text-[11px]"><span class="font-semibold text-ink truncate">' + escapeHtml(cat) + '</span><span class="font-bold text-light-primary tabular-nums shrink-0">' + pct + '%</span></div>' +
+            '<div class="w-full h-1 rounded-full bg-line overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width:' + pct + '%"></div></div>' +
+            '<div class="flex justify-between gap-1 text-[9px] sm:text-[10px]"><span class="font-semibold text-ink tabular-nums truncate">' + formatIDR(amt) + '</span><span class="font-medium text-ink-muted tabular-nums shrink-0">' + formatIDR(amt / t.pax) + '/pax</span></div>';
+          catContainer.appendChild(card);
+        });
+
+        const tbody = document.getElementById('detail-table-body');
+        tbody.innerHTML = '';
+        currentItems.forEach(it => {
+          const amt = Number(it.amount) || 0;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="px-2.5 py-1.5"><div class="flex flex-col leading-tight"><span class="text-[11px] font-medium text-ink">' + escapeHtml(it.label) + '</span><span class="text-[9px] text-ink-muted mt-0.5">' + it.qty + ' × ' + formatIDR(it.unitPrice) + ' · ' + basisBadge(it.basis).text + '</span></div></td>' +
+            '<td class="px-2 py-1.5 text-[11px] font-semibold tabular-nums text-right whitespace-nowrap">' + formatIDR(amt) + '</td>' +
+            '<td class="px-2.5 py-1.5 text-[11px] font-semibold text-light-primary tabular-nums text-right whitespace-nowrap">' + formatIDR(amt / t.pax) + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderBepSimulation(t) {
+        const box = document.getElementById('bep-box');
+        if (!box) return;
+        const showBep = currentService === 'open-trip';
+        box.hidden = !showBep;
+        if (!showBep) return;
+
+        const pricePerPax = t.perPax;
+        const contribution = pricePerPax - t.varUnitCost;
+        const minPaxEl = document.getElementById('bep-min-pax');
+        const scenEl = document.getElementById('bep-scenarios');
+        const noteEl = document.getElementById('bep-note');
+
+        if (t.totalHpp <= 0 || contribution <= 0) {
+          minPaxEl.textContent = 'Min. - peserta';
+          minPaxEl.className = 'text-[15px] sm:text-lg font-extrabold italic text-ink-muted leading-tight tabular-nums';
+          scenEl.innerHTML = '';
+          noteEl.textContent = 'Isi biaya tetap & biaya variabel untuk melihat simulasi BEP.';
+          return;
+        }
+
+        const bepPax = Math.ceil(t.fixedCost / contribution);
+        minPaxEl.textContent = 'Min. ' + bepPax + ' peserta';
+        minPaxEl.className = bepPax <= t.pax
+          ? 'text-[15px] sm:text-lg font-extrabold italic text-light-primary leading-tight tabular-nums'
+          : 'text-[15px] sm:text-lg font-extrabold italic text-danger leading-tight tabular-nums';
+
+        const base = Math.max(4, t.pax);
+        const candidates = [base - 4, base - 2, base, base + 2].filter(n => n > 0);
+        scenEl.innerHTML = candidates.map(n => {
+          const rev = pricePerPax * n;
+          const cost = t.fixedCost + (t.varUnitCost * n);
+          const profit = Math.round(rev - cost);
+          const isUntung = profit > 0;
+          const isBep = profit === 0;
+          const bgCls = isUntung ? 'bg-success-container border-success/30' : (isBep ? 'bg-warning-container border-warning/30' : 'bg-danger-container border-danger/30');
+          const statusCls = isUntung ? 'text-success' : (isBep ? 'text-warning' : 'text-danger');
+          const label = isUntung ? 'UNTUNG' : (isBep ? 'BEP' : 'RUGI');
+          const compactMoney = (profit >= 0 ? '+' : '-') + Math.round(Math.abs(profit) / 1000).toLocaleString('id-ID') + 'rb';
+          const moneyCls = profit >= 0 ? 'text-success' : 'text-danger';
+          return (
+            '<div class="rounded-lg border p-1 sm:p-1.5 text-center leading-tight ' + bgCls + '">' +
+              '<div class="text-[9px] sm:text-[10px] font-bold text-ink tabular-nums">' + n + ' pax</div>' +
+              '<div class="text-[8px] sm:text-[9px] font-extrabold tracking-wide ' + statusCls + '">' + label + '</div>' +
+              '<div class="text-[8px] sm:text-[9px] font-bold tabular-nums mt-0.5 ' + moneyCls + '">' + compactMoney + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        noteEl.textContent = 'Tetap: ' + formatIDR(t.fixedCost) + ' · Var: ' + formatIDR(t.varUnitCost) + '/pax · Kontribusi: ' + formatIDR(contribution) + '/pax';
+      }
+
+      function recalculate() {
+        const t = computeTotals();
+        const effMargin = t.totalHpp > 0 ? (t.netProfit / t.totalHpp) * 100 : 0;
+        const basePrice = t.totalHpp + t.grossProfit;
+        const discPct = basePrice > 0 ? (t.discount / basePrice) * 100 : 0;
+
+        document.getElementById('price-per-pax').textContent = formatIDR(t.perPax);
+        document.getElementById('total-selling-price').textContent = formatIDR(t.totalSelling);
+        document.getElementById('total-hpp').textContent = formatIDR(t.totalHpp);
+        document.getElementById('hpp-per-pax').textContent = formatIDR(t.hppPerPax);
+        document.getElementById('total-discount').textContent =
+          t.discount > 0 ? `- ${formatIDR(t.discount)} (${discPct.toFixed(1)}%)` : '- Rp 0';
+        document.getElementById('profit-label').textContent =
+          `Estimasi Profit Bersih (${effMargin.toFixed(1)}%)`;
+        document.getElementById('total-profit').textContent = (t.netProfit >= 0 ? '+ ' : '- ') + formatIDR(Math.abs(t.netProfit));
+        document.getElementById('total-profit').className = t.netProfit >= 0 ? 'font-semibold text-success tabular-nums' : 'font-semibold text-danger tabular-nums';
+
+        // Update Mobile Sticky Summary Bar
+        const mobBarPrice = document.getElementById('mob-bar-price');
+        const mobBarMargin = document.getElementById('mob-bar-margin');
+        const mobBarUnit = document.getElementById('mob-bar-unit-label');
+        if (mobBarPrice) mobBarPrice.textContent = formatIDR(t.perPax);
+        if (mobBarUnit) mobBarUnit.textContent = currentService === 'transport' ? 'Sewa / Unit' : 'Jual / Pax';
+        if (mobBarMargin) {
+          mobBarMargin.textContent = effMargin.toFixed(1) + '%';
+          mobBarMargin.className = effMargin >= 18
+            ? 'px-1.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 text-[9px] font-bold tabular-nums'
+            : effMargin >= 10
+              ? 'px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 text-[9px] font-bold tabular-nums'
+              : 'px-1.5 py-0.5 rounded-full bg-rose-400/25 text-rose-200 text-[9px] font-bold tabular-nums';
+        }
+
+        const unitWord = currentService === 'transport' ? 'Unit' : 'Pax';
+        const carInfo = currentService === 'transport' ? '' : ' · ' + t.cars + ' Mobil · ' + t.crewCount + ' Kru';
+        document.getElementById('summary-subtitle').textContent = PRESET_META[currentService].serviceLabel + ' · ' + t.pax + ' ' + unitWord + ' · ' + t.days + ' Hari' + carInfo;
+        document.getElementById('car-count-badge').textContent = t.cars + ' Mobil';
+
+        const badge = document.getElementById('margin-badge');
+        if (effMargin >= 18) {
+          badge.textContent = 'Margin Sehat';
+          badge.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-[10px] font-semibold whitespace-nowrap shrink-0';
+        } else if (effMargin >= 10) {
+          badge.textContent = 'Margin Moderat';
+          badge.className = 'px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[10px] font-semibold whitespace-nowrap shrink-0';
+        } else {
+          badge.textContent = 'Margin Tipis';
+          badge.className = 'px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container text-[10px] font-semibold whitespace-nowrap shrink-0';
+        }
+        renderDetailBreakdown(t);
+        renderBepSimulation(t);
+      }
+
+      function loadService(serviceKey, customData) {
+        currentService = serviceKey;
+        const meta = PRESET_META[serviceKey];
+        const pkg = customData || packages.find(p => p.id === meta.defaultPkgId) || packages[0];
+        currentItems = normalizeItems(JSON.parse(JSON.stringify((pkg && pkg.items) || [])));
+
+        document.getElementById('active-mode-title').textContent = meta.title;
+        document.getElementById('active-mode-desc').textContent = meta.desc;
+        document.getElementById('pax-label').textContent = meta.paxLabel;
+        document.getElementById('per-pax-label').textContent = meta.perUnitLabel;
+        document.getElementById('total-group-label').textContent = meta.totalLabel;
+
+        const isPrivate = serviceKey === 'private-trip';
+        document.getElementById('private-facility-card').hidden = !isPrivate;
+
+        tripNameEl.value = (pkg && pkg.name) || meta.title;
+        tripPaxEl.value = (pkg && pkg.pax) || 1;
+        tripDaysEl.value = (pkg && pkg.days) || 1;
+        tripMarginEl.value = (pkg && pkg.margin) || 20;
+        tripDiscountEl.value = Number((pkg && pkg.discount) || 0);
+        extraTlEl.value = Number((pkg && pkg.extraTl) || 0);
+
+        isVehicleManual = false;
+        isBbmVehicleManual = false;
+        syncVehicleCount(true);
+        if (pkg && Number(pkg.vehicleCount) > 0 && pkg.vehicleManual) {
+          isVehicleManual = true;
+          vehicleCountEl.value = String(pkg.vehicleCount);
+          syncVehicleCount(false);
+        }
+
+        if (pkg && pkg.bbmParams) {
+          applyBbmParams(pkg.bbmParams);
+        } else {
+          syncBbmVehicleFromMain(true);
+          updateBbmUi();
+        }
+
+        syncItemQuantities(false);
+
+        const initTotals = computeTotals();
+        const initBase = initTotals.totalHpp + initTotals.grossProfit;
+        tripDiscountPctEl.value = initBase > 0 && initTotals.discount > 0
+          ? ((initTotals.discount / initBase) * 100).toFixed(1)
+          : '0';
+
+        document.querySelectorAll('.service-tab').forEach(btn => {
+          const active = btn.dataset.service === serviceKey;
+          btn.className = active
+            ? 'service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-light-primary bg-light-primary text-white text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition leading-tight text-center lg:text-left shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
+            : 'service-tab px-1.5 py-2 lg:px-3 lg:py-2.5 rounded-xl border border-line bg-surface-soft text-ink-muted text-[10px] sm:text-xs font-semibold flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-2 cursor-pointer transition hover:text-light-primary leading-tight text-center lg:text-left';
+        });
+
+        renderCostItems();
+        recalculate();
+      }
+
+      document.querySelectorAll('.service-tab').forEach(b => b.addEventListener('click', () => loadService(b.dataset.service)));
+
+      tripPaxEl.addEventListener('input', () => {
+        syncVehicleCount(false);
+        syncItemQuantities(false);
+        renderCostItems();
+        recalculate();
+      });
+
+      vehicleCountEl.addEventListener('input', () => {
+        isVehicleManual = true;
+        if ((Number(vehicleCountEl.value) || 0) < 1) vehicleCountEl.value = '1';
+        syncVehicleCount(false);
+        syncItemQuantities(false);
+        renderCostItems();
+        recalculate();
+      });
+
+      extraTlEl.addEventListener('input', () => {
+        if ((Number(extraTlEl.value) || 0) < 0) extraTlEl.value = '0';
+        syncVehicleCount(false);
+        syncItemQuantities(false);
+        renderCostItems();
+        recalculate();
+      });
+
+      document.getElementById('vehicle-auto-reset-btn').addEventListener('click', () => {
+        syncVehicleCount(true);
+        syncItemQuantities(true);
+        renderCostItems();
+        recalculate();
+        showAlert('Jumlah kendaraan & Qty auto disinkronkan.', 'info', 'Auto Sync');
+      });
+
+      document.getElementById('sync-qty-btn').addEventListener('click', () => {
+        syncVehicleCount(false);
+        syncItemQuantities(true);
+        renderCostItems();
+        recalculate();
+        showAlert('Semua item Auto Pax, Auto Kru, dan Auto Mobil sudah disinkronkan.', 'success', 'Qty Tersinkron');
+      });
+
+      tripDiscountPctEl.addEventListener('input', () => {
+        const t = computeTotals();
+        const basePrice = t.totalHpp + t.grossProfit;
+        const pct = Math.max(0, Math.min(100, Number(tripDiscountPctEl.value) || 0));
+        tripDiscountEl.value = Math.round(basePrice * (pct / 100));
+        recalculate();
+      });
+
+      tripDiscountEl.addEventListener('input', () => {
+        const t = computeTotals();
+        const basePrice = t.totalHpp + t.grossProfit;
+        const rp = Math.max(0, Number(tripDiscountEl.value) || 0);
+        tripDiscountPctEl.value = basePrice > 0 ? ((rp / basePrice) * 100).toFixed(1) : '0';
+        recalculate();
+      });
+
+      [tripDaysEl, tripMarginEl].forEach(el => el.addEventListener('input', () => {
+        const pct = Math.max(0, Number(tripDiscountPctEl.value) || 0);
+        if (pct > 0) {
+          const t = computeTotals();
+          const basePrice = t.totalHpp + t.grossProfit;
+          tripDiscountEl.value = Math.round(basePrice * (pct / 100));
+        }
+        recalculate();
+      }));
+
+      containerEl.addEventListener('input', e => {
+        const el = e.target;
+        if (!el.classList.contains('cost-input')) return;
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.field;
+        const item = currentItems[idx];
+        if (!item) return;
+
+        if (field === 'label') {
+          item.label = el.value;
+          const preset = masterCosts.find(m => m.label === el.value);
+          if (preset) {
+            item.category = preset.category;
+            item.costType = preset.costType;
+            item.basis = preset.basis;
+            item.manualQtyLocked = false;
+            const totals = computeTotals();
+            if (item.basis === 'pax') {
+              item.unit = 'Pax';
+              item.qty = totals.pax;
+            } else if (item.basis === 'crew') {
+              item.unit = 'Kru';
+              item.qty = totals.crewCount;
+            } else if (item.basis === 'vehicle') {
+              item.unit = 'Mobil';
+              item.qty = totals.cars;
+            } else {
+              item.unit = 'Paket';
+            }
+            item.amount = item.qty * (Number(item.unitPrice) || 0);
+          }
+          renderCostItems();
+        } else if (field === 'qty') {
+          item.qty = Math.max(1, Number(el.value) || 1);
+          item.manualQtyLocked = true;
+          item.amount = item.qty * (Number(item.unitPrice) || 0);
+        } else if (field === 'unitPrice') {
+          item.unitPrice = Math.max(0, Number(el.value) || 0);
+          item.amount = (Number(item.qty) || 1) * item.unitPrice;
+        } else if (field === 'basis') {
+          item.basis = el.value;
+          item.manualQtyLocked = false;
+          const totals = computeTotals();
+          if (item.basis === 'pax') {
+            item.costType = 'variable';
+            item.category = 'Variabel';
+            item.unit = 'Pax';
+            item.qty = totals.pax;
+          } else if (item.basis === 'crew') {
+            item.costType = 'fixed';
+            item.category = 'Operasional';
+            item.unit = 'Kru';
+            item.qty = totals.crewCount;
+          } else if (item.basis === 'vehicle') {
+            item.costType = 'fixed';
+            item.category = 'Transportasi';
+            item.unit = 'Mobil';
+            item.qty = totals.cars;
+          } else {
+            item.unit = 'Paket';
+          }
+          item.amount = item.qty * (Number(item.unitPrice) || 0);
+          renderCostItems();
+        } else if (field === 'costType') {
+          item.costType = el.value === 'variable' ? 'variable' : 'fixed';
+          item.category = item.costType === 'variable' ? 'Variabel' : 'Biaya Tetap';
+          renderCostItems();
+        }
+
+        if (field === 'qty' || field === 'unitPrice') {
+          const row = el.closest('.cost-row');
+          if (row) {
+            const calcEl = row.querySelector('[data-role="item-calc"]');
+            const amtEl = row.querySelector('[data-role="item-amount"]');
+            if (calcEl) calcEl.textContent = item.qty + ' × ' + formatIDR(item.unitPrice);
+            if (amtEl) amtEl.textContent = formatIDR(item.amount);
+          }
+        }
+        recalculate();
+      });
+
+      containerEl.addEventListener('click', e => {
+        const btn = e.target.closest('.remove-cost-btn');
+        if (!btn) return;
+        currentItems.splice(Number(btn.dataset.remove), 1);
+        renderCostItems();
+        recalculate();
+      });
+
+      document.getElementById('add-fixed-btn').addEventListener('click', () => {
+        const firstFixed = masterCosts.find(m => m.costType === 'fixed') || { label: 'Tol (PP)', category: 'Biaya Tetap', basis: 'manual' };
+        const totals = computeTotals();
+        const qty = firstFixed.basis === 'vehicle' ? totals.cars : (firstFixed.basis === 'crew' ? totals.crewCount : 1);
+        currentItems.push({ label: firstFixed.label, category: firstFixed.category || 'Biaya Tetap', costType: 'fixed', basis: firstFixed.basis || 'manual', qty, unit: firstFixed.basis === 'vehicle' ? 'Mobil' : (firstFixed.basis === 'crew' ? 'Kru' : 'Paket'), unitPrice: 0, amount: 0 });
+        renderCostItems();
+        recalculate();
+      });
+
+      document.getElementById('add-var-btn').addEventListener('click', () => {
+        const firstVar = masterCosts.find(m => m.costType === 'variable') || { label: 'Makan (Pagi)', category: 'Variabel', basis: 'pax' };
+        const pax = Math.max(1, Number(tripPaxEl.value) || 1);
+        currentItems.push({ label: firstVar.label, category: firstVar.category || 'Variabel', costType: 'variable', basis: 'pax', qty: pax, unit: 'Pax', unitPrice: 0, amount: 0 });
+        renderCostItems();
+        recalculate();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        loadService(currentService);
+        showAlert('Kalkulator dikembalikan ke nilai awal.', 'info', 'Reset Berhasil');
+      });
+
+      document.getElementById('save-trip-btn').addEventListener('click', async () => {
+        const t = computeTotals();
+        const b = getBbmState();
+        const meta = PRESET_META[currentService];
+        const pkgName = tripNameEl.value.trim() || meta.title;
+        const newTrip = {
+          id: generateTripCode(currentService, pkgName),
+          serviceKey: currentService,
+          service: meta.serviceLabel,
+          name: pkgName,
+          updatedAt: 'Baru saja',
+          pax: t.pax,
+          days: t.days,
+          vehicleCount: t.cars,
+          extraTl: t.extraTl,
+          vehicleManual: isVehicleManual,
+          margin: t.marginPct,
+          discount: t.discount,
+          fixedCost: t.fixedCost,
+          varCost: t.varUnitCost,
+          tax: 0,
+          hpp: t.totalHpp,
+          sellingTotal: t.totalSelling,
+          status: 'Draft',
+          bbmParams: {
+            kmPerLiter: b.kmPerLiter,
+            pricePerLiter: b.pricePerLiter,
+            distanceOneWay: b.distanceOneWay,
+            isPP: b.isPP,
+            bufferPct: b.bufferPct,
+            roundingStep: b.roundingStep,
+            vehicles: b.vehicles,
+            manualVehicles: b.manualVehicles
+          },
+          items: JSON.parse(JSON.stringify(currentItems))
+        };
+        trips.unshift(newTrip);
+        saveJson(STORAGE_KEY, trips);
+
+        const token = sessionStorage.getItem('ahd_token');
+        if (token) {
+          try {
+            const res = await runGas('saveTrip', token, newTrip);
+            if (res && res.ok) {
+              setSheetsStatus('connected', 'Terhubung Google Sheets');
+              showAlert('Trip ' + newTrip.id + ' tersimpan ke Google Sheets.', 'success', 'Tersimpan!');
+              return;
+            }
+          } catch (_) {}
+        }
+        showAlert('Trip ' + newTrip.id + ' tersimpan di riwayat lokal.', 'success', 'Tersimpan');
+      });
+
+      document.getElementById('copy-quote-btn').addEventListener('click', () => {
+        const t = computeTotals();
+        let text =
+          '*' + tripNameEl.value + '*\n' +
+          document.getElementById('summary-subtitle').textContent + '\n' +
+          document.getElementById('per-pax-label').textContent + ': ' + formatIDR(t.perPax) + '\n' +
+          (t.discount > 0 ? 'Diskon: - ' + formatIDR(t.discount) + '\n' : '') +
+          document.getElementById('total-group-label').textContent + ': ' + formatIDR(t.totalSelling);
+        if (currentService === 'private-trip') {
+          text += '\n\n*Include:*\n' + PRIVATE_FACILITIES.include.map(x => '- ' + x).join('\n');
+          text += '\n\n*Exclude:*\n' + PRIVATE_FACILITIES.exclude.map(x => '- ' + x).join('\n');
+        }
+        navigator.clipboard?.writeText(text).catch(() => {});
+        showAlert('Ringkasan penawaran siap ditempel ke WhatsApp.', 'success', 'Disalin!');
+      });
+
+      /* ==================== HISTORY ==================== */
+      function statusBadgeClass(status) {
+        if (status === 'Disetujui') return 'bg-success-container text-on-success-container';
+        if (status === 'Terkirim') return 'bg-light-primary/10 text-light-primary';
+        return 'bg-warning-container text-on-warning-container';
+      }
+      function updateStats() {
+        document.getElementById('stat-total-count').textContent = trips.length + ' Paket';
+        const approved = trips.filter(t => t.status === 'Disetujui');
+        const approvedSum = approved.reduce((s, t) => s + (Number(t.sellingTotal) || 0), 0);
+        document.getElementById('stat-approved-value').textContent = formatIDR(approvedSum);
+        document.getElementById('stat-approved-count').textContent = approved.length + ' paket';
+        const avgMargin = trips.length ? (trips.reduce((s, t) => s + (Number(t.margin) || 0), 0) / trips.length).toFixed(1) : '0.0';
+        document.getElementById('stat-avg-margin').textContent = avgMargin + '%';
+      }
+      function renderHistoryTable() {
+        const tbody = document.getElementById('saved-trips-tbody');
+        const mobileList = document.getElementById('saved-trips-mobile');
+        const emptyState = document.getElementById('empty-state');
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = trips.filter(t => {
+          const okSvc = activeServiceFilter === 'all' || t.service === activeServiceFilter;
+          const okSt = activeStatusFilter === 'all' || t.status === activeStatusFilter;
+          const okQ = !q || t.name.toLowerCase().includes(q) || t.id.toLowerCase().includes(q);
+          return okSvc && okSt && okQ;
+        });
+        tbody.innerHTML = '';
+        if (mobileList) mobileList.innerHTML = '';
+        emptyState.hidden = filtered.length > 0;
+
+        filtered.forEach(trip => {
+          const unitWord = trip.serviceKey === 'transport' ? 'unit' : 'pax';
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-soft transition';
+          tr.innerHTML =
+            '<td class="px-4 py-3"><div class="flex flex-col"><span class="text-xs font-bold text-ink">' + escapeHtml(trip.name) + '</span><span class="text-[11px] font-medium text-ink-muted">' + escapeHtml(trip.id) + ' · ' + escapeHtml(trip.updatedAt) + '</span></div></td>' +
+            '<td class="px-4 py-3 text-xs font-semibold text-light-primary whitespace-nowrap">' + escapeHtml(trip.service) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-medium text-ink-muted tabular-nums text-right whitespace-nowrap">' + trip.pax + ' ' + unitWord + ' · ' + trip.days + ' hr</td>' +
+            '<td class="px-4 py-3 text-xs font-semibold tabular-nums text-right whitespace-nowrap">' + formatIDR(trip.hpp) + '</td>' +
+            '<td class="px-4 py-3 text-xs font-semibold text-success tabular-nums text-right">' + trip.margin + '%</td>' +
+            '<td class="px-4 py-3 text-xs font-bold text-light-primary tabular-nums text-right whitespace-nowrap">' + formatIDR(trip.sellingTotal) + '</td>' +
+            '<td class="px-4 py-3"><select data-status-id="' + escapeHtml(trip.id) + '" class="status-select rounded-full border-0 px-2.5 py-1 text-[11px] font-semibold cursor-pointer ' + statusBadgeClass(trip.status) + '">' +
+              '<option value="Draft"' + (trip.status === 'Draft' ? ' selected' : '') + '>Draft</option>' +
+              '<option value="Terkirim"' + (trip.status === 'Terkirim' ? ' selected' : '') + '>Terkirim</option>' +
+              '<option value="Disetujui"' + (trip.status === 'Disetujui' ? ' selected' : '') + '>Disetujui</option>' +
+            '</select></td>' +
+            '<td class="px-4 py-3 text-right"><div class="inline-flex items-center gap-1">' +
+              '<button type="button" data-open="' + escapeHtml(trip.id) + '" class="open-trip-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line bg-surface text-light-primary hover:bg-surface-soft text-[11px] font-semibold cursor-pointer"><span class="material-symbols-outlined text-[16px]">calculate</span>Buka</button>' +
+              '<button type="button" data-delete="' + escapeHtml(trip.id) + '" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-muted hover:bg-danger-container hover:text-on-danger-container cursor-pointer"><span class="material-symbols-outlined text-[17px]">delete</span></button>' +
+            '</div></td>';
+          tbody.appendChild(tr);
+
+          if (mobileList) {
+            const card = document.createElement('article');
+            card.className = 'rounded-xl border border-line bg-surface-soft/70 p-2.5 flex flex-col gap-2';
+            card.innerHTML =
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="text-[10px] font-bold text-light-primary">' + escapeHtml(trip.service) + '</span>' +
+                    '<span class="text-[9px] text-ink-muted">· ' + escapeHtml(trip.updatedAt) + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-[12px] font-bold text-ink leading-snug truncate mt-0.5">' + escapeHtml(trip.name) + '</h3>' +
+                  '<p class="text-[9px] font-medium text-ink-muted truncate">' + escapeHtml(trip.id) + '</p>' +
+                '</div>' +
+                '<select data-status-id="' + escapeHtml(trip.id) + '" class="status-select rounded-full border-0 px-2 py-0.5 text-[10px] font-semibold cursor-pointer shrink-0 ' + statusBadgeClass(trip.status) + '">' +
+                  '<option value="Draft"' + (trip.status === 'Draft' ? ' selected' : '') + '>Draft</option>' +
+                  '<option value="Terkirim"' + (trip.status === 'Terkirim' ? ' selected' : '') + '>Terkirim</option>' +
+                  '<option value="Disetujui"' + (trip.status === 'Disetujui' ? ' selected' : '') + '>Disetujui</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-1 rounded-lg bg-surface border border-line/80 p-1.5 text-center">' +
+                '<div><p class="text-[9px] text-ink-muted">Kapasitas</p><p class="text-[10px] font-bold text-ink tabular-nums">' + trip.pax + ' ' + unitWord + ' · ' + trip.days + 'h</p></div>' +
+                '<div class="border-x border-line/80"><p class="text-[9px] text-ink-muted">HPP</p><p class="text-[10px] font-semibold text-ink tabular-nums">' + formatIDR(trip.hpp) + '</p></div>' +
+                '<div><p class="text-[9px] text-ink-muted">Jual (' + trip.margin + '%)</p><p class="text-[10px] font-extrabold text-light-primary tabular-nums">' + formatIDR(trip.sellingTotal) + '</p></div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5">' +
+                '<button type="button" data-open="' + escapeHtml(trip.id) + '" class="open-trip-btn flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-light-primary text-white text-[11px] font-semibold cursor-pointer active:scale-[0.98] transition"><span class="material-symbols-outlined text-[15px]">calculate</span>Buka di Kalkulator</button>' +
+                '<button type="button" data-delete="' + escapeHtml(trip.id) + '" aria-label="Hapus trip" class="delete-btn inline-flex items-center justify-center w-8 h-8 rounded-lg border border-danger/30 bg-surface text-danger cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>' +
+              '</div>';
+            mobileList.appendChild(card);
+          }
+        });
+      }
+
+      document.querySelectorAll('.filter-service-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          activeServiceFilter = btn.dataset.filterService;
+          document.querySelectorAll('.filter-service-btn').forEach(b => {
+            b.className = b.dataset.filterService === activeServiceFilter
+              ? 'filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-light-primary text-white text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap'
+              : 'filter-service-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-surface-soft text-ink-muted text-[10px] sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap';
+          });
+          renderHistoryTable();
+        });
+      });
+      document.getElementById('search-trip-input').addEventListener('input', e => { searchQuery = e.target.value; renderHistoryTable(); });
+      document.getElementById('status-filter-select').addEventListener('change', e => { activeStatusFilter = e.target.value; renderHistoryTable(); });
+
+      const handleHistoryChange = e => {
+        const sel = e.target;
+        if (!sel.classList.contains('status-select')) return;
+        const t = trips.find(x => x.id === sel.dataset.statusId);
+        if (!t) return;
+        t.status = sel.value;
+        saveJson(STORAGE_KEY, trips);
+        updateStats();
+        renderHistoryTable();
+        const token = sessionStorage.getItem('ahd_token');
+        if (token) runGas('updateTripStatus', token, t.id, t.status).catch(() => {});
+        showAlert('Status "' + t.name + '" diubah menjadi ' + t.status + '.', 'success', 'Status Diperbarui');
+      };
+      const handleHistoryClick = async e => {
+        const openBtn = e.target.closest('[data-open]');
+        if (openBtn) {
+          const t = trips.find(x => x.id === openBtn.dataset.open);
+          if (t) {
+            loadService(t.serviceKey || 'open-trip', t);
+            showAppView('calculator');
+            showAlert('Data ' + t.id + ' dibuka di kalkulator.', 'info', 'Trip Dimuat');
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-delete]');
+        if (delBtn) {
+          const id = delBtn.dataset.delete;
+          const t = trips.find(x => x.id === id);
+          const ok = await showConfirm({
+            title: 'Hapus Riwayat Trip',
+            message: 'Hapus trip ' + id + (t ? ' (' + t.name + ')' : '') + ' dari riwayat?',
+            confirmText: 'Hapus Trip',
+            variant: 'danger'
+          });
+          if (!ok) return;
+          trips = trips.filter(x => x.id !== id);
+          saveJson(STORAGE_KEY, trips);
+          updateStats();
+          renderHistoryTable();
+          const token = sessionStorage.getItem('ahd_token');
+          if (token) runGas('deleteTripRow', token, id).catch(() => {});
+          showAlert('Paket ' + id + ' dihapus dari riwayat.', 'warning', 'Trip Dihapus');
+        }
+      };
+
+      document.getElementById('saved-trips-tbody').addEventListener('change', handleHistoryChange);
+      document.getElementById('saved-trips-tbody').addEventListener('click', handleHistoryClick);
+      document.getElementById('saved-trips-mobile')?.addEventListener('change', handleHistoryChange);
+      document.getElementById('saved-trips-mobile')?.addEventListener('click', handleHistoryClick);
+
+      // Init
+      const savedUser = localStorage.getItem('ahd_staff_username');
+      if (savedUser) document.getElementById('username-input').value = savedUser;
+      renderFacilities();
+      populateArmadaSelect();
+      populateMasterCostDeleteSelect();
+      loadService('open-trip');
+      if (sessionStorage.getItem('ahd_token')) {
+        setSheetsStatus('syncing', 'Menyinkronkan Sheets...');
+        syncFromSheet();
+      } else {
+        setSheetsStatus('offline');
+      }
+    })();
+  </script>
+</body>
+</html>
